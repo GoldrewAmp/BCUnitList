@@ -43,6 +43,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 417,0,4650,5000,2100,425,5,4,183.33,T,Zombie,Freeze-Multi_Hit-Omnistrike-Strong-Zombie_Killer
 417,1,4650,5000,2100,425,5,4,183.33,T,Zombie,Freeze-Multi_Hit-Omnistrike-Strong-Zombie_Killer
 417,2,4650,5000,2310,425,5,4,183.33,T,Zombie,Freeze-Multi_Hit-Omnistrike-Strong-Zombie_Killer
+417,3,4650,7500,2550,425,5,4,183.33,T,Relic-Zombie,Freeze-Multi_Hit-Omnistrike-Strong-Toxic_Immune-Zombie_Killer
 418,0,148,1000,450,210,4,10,44.4,F,,Critical-Multi_Hit
 418,1,148,1500,600,210,4,10,44.4,F,,Critical-Multi_Hit
 419,0,675,450,160,375,3,9,17.67,F,,Multi_Hit
@@ -138,6 +139,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 454,1,315,720,99,210,4,8,70,F,Zombie,Critical-Weaken-Zombie_Killer
 455,0,4500,4000,3600,375,2,13,133.33,T,Angel-Dark-Red,Freeze-Multi_Hit-Wave-Wave_Immune
 455,1,4500,4000,3600,375,2,13,133.33,T,Angel-Dark-Red,Freeze-Multi_Hit-Wave-Wave_Immune
+455,2,3750,5200,4400,375,2,13,133.33,T,Angel-Dark-Red,Colossus_Slayer-Freeze-Freeze_Immune-Multi_Hit-Wave-Wave_Immune-Weaken_Immune
 456,0,4200,5400,1700,350,4,8,120,T,Alien-Dark-Zombie,Resistant-Wave_Immune-Zombie_Killer
 456,1,4200,7200,2100,350,4,8,120,T,Alien-Dark-Zombie,Resistant-Wave_Immune-Zombie_Killer
 456,2,4200,7200,2100,350,4,8,120,T,Alien-Dark-Zombie,Freeze_Immune-Resistant-Soulstrike-Wave_Immune-Zombie_Killer

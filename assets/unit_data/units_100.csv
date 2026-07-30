@@ -72,7 +72,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 170,UR,Y,Tecoluga,Tesalan Pasalan,Lufalan Pasalan,,UR,1,Critical10-Weaken_Immune1-Surge_Resist10-Defense10-Attack10,
 171,UR,Y,Balaluga,Balalan Pasalan,Piccolan Pasalan,,UR,1,Survive10-Weaken10-Wave_Resist10-Surge_Resist10-Defense10,
 172,EX,Y,Li'l Nyandam,Dark Emperor Catdam,Schoolbus Nyandam,,,0,,
-173,SR,Y,Baby Mola,Young Man Mola,Citizen Mola,,GachaSR,0,,
+173,SR,Y,Baby Mola,Young Man Mola,Citizen Mola,,GachaSR,1,Weaken10-Freeze10-Slow10-Knockback10-Curse10,
 174,UR,Y,Mola King,Living Legend,Master of the Pacific,,UR,1,Dodge10-Mini_Surge10-Attack10,
 175,EX,Y,Meowla Meowla,Catorpedo,,,,0,,
 176,RR,Y,Marshmallow Cat,Creepmallow,,,,0,,

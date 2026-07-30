@@ -18,6 +18,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 506,2,3750,3600,1500,360,3,12,110,T,,Savage_Blow-Survive-Wave-Wave_Immune
 507,0,720,1800,200,140,10,60,30,F,Traitless,Wave_Shield-Weaken
 507,1,720,1800,200,140,10,60,30,F,Traitless,Wave_Shield-Weaken
+507,2,720,1800,200,140,10,80,30,F,Traitless,Curse_Immune-Resistant-Surge_Immune-Wave_Shield-Weaken
 508,0,675,490,40,350,3,10,18.0,F,Dark,Freeze
 508,1,675,490,40,350,3,10,18.0,F,Dark,Freeze
 509,0,600,600,180,180,3,10,20,F,,Critical-Multi_Hit

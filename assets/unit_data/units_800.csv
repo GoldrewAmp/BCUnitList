@@ -21,7 +21,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 819,RR,Y,Carpenter Cat,Rapper Cat,,,,0,,
 820,UR,Y,Seaside Pegasa,Seaside Pegasa v,,,UR,0,,
 821,UR,Y,Summon (Seaside Pegasa),,,,Summon,0,,
-822,EX,Y,Consultant Cat,Business Partner Cat,,,Plus10,0,,
+822,EX,Y,Consultant Cat,Business Partner Cat,,,Plus15,0,,
 823,EX,N,Manager Cat & Clerk Cat,Manager Cat & Clerk Cat CC,,,,0,,
 824,UR,Y,Sorceress Sidmi,Flame Mage Sidmi,,,UR,0,,
 825,UR,Y,Summon (Sidmi),,,,Summon,0,,
@@ -65,3 +65,11 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 863,EX,Y,The Invisible Cat,Groom Cat,,,Plus10,0,,
 864,UR,N,Shirou Emiya,Shirou Emiya CC,,,UR,0,,
 865,UR,N,True Assassin,True Assassin CC,,,UR,0,,
+866,EX,N,Pac-Man,Pac-Man Cat,,,,0,,
+867,EX,N,Blinky Cat,Blinky Cat CC,,,Plus10,0,,
+868,EX,N,Inky Cat,Inky Cat CC,,,Plus10,0,,
+869,UR,Y,Akane Tounji,Let's Go! Akane,,,UR,0,,
+870,EX,Y,Ancient Egg: N207,Onyx Egg: N207,Tycoon Cat,,Plus10,0,,
+871,EX,Y,Ancient Egg: N208,Green Egg: N208,Combat Crawfish Cat,,Plus10,0,,
+872,0,4350,3300,1580,420,4,20,120,T,Alien-Angel-Red,Colossus_Slayer-Freeze-Long_Distance-Multi_Hit-Strong-Wave_Immune
+872,1,4350,3800,1980,420,4,20,120,T,Alien-Angel-Red,Colossus_Slayer-Freeze-Long_Distance-Multi_Hit-Strong-Wave_Immune

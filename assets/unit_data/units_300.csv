@@ -35,13 +35,13 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 333,UR,Y,Shadow Gao,Diabolic Gao,,,UR,0,,
 334,UR,Y,Trickster Himeyuri,Himeyuri Ninetails,Fox Queen Himeyuri,,UR,2,Target_Relic1-Curse_Immune1-Freeze_Resist10-Defense10-Attack10,Mini_Surge10-Cost_Down10
 335,UR,Y,Sea Maiden Ruri,Sea Mistress Ruri,Mer-Queen Ruri,,UR,2,Target_Relic1-Curse_Immune1-Slow_Resist10-Defense10-Attack10,Dodge10-Move_Speed10-Freeze_Immune1
-336,UR,Y,Queen Reika,Pharoah Reika,Eternal Reika,,UR,1,Target_Relic1-Curse_Immune1-Slow_Resist10-Defense10-Attack10,
+336,UR,Y,Queen Reika,Pharaoh Reika,Eternal Reika,,UR,2,Target_Relic1-Curse_Immune1-Slow_Resist10-Defense10-Attack10,Sage_Slayer1-Attack_Frequency_Up10-Slow10
 337,UR,Y,HMS Princess,HMS Princess CC,HMS Princess II CC,,UR,1,Survive10-Weaken_Immune1-Wave_Immune1-Defense10-Attack10,
 338,UR,Y,Imagawa Yoshimoto,Wargod Yoshimoto,Immortal Yoshimoto,,UR,2,Target_Aku1-Survive10-Freeze_Resist10-Defense10-Attack10,Counter_Surge1-Surge_Resist10-Cost_Down10
 339,EX,Y,Iron Wall Cat,,,,Summon,0,,
 340,RR,Y,Redhead Yuki Cat,Redhead Lovely Yuki Cat,Redhead Muscled Yuki Cat,,,0,,
 341,UR,Y,Lost World Yuki,Lost World Yuki & Cat,Lost World Catgirl Yuki,,UR,1,Target_Aku1-Surge_Resist10-Warp_Immune1-Defense10-Attack10,
-342,EX,Y,Maneki Cat,Neo Maneki Cat,,,Plus40,0,,
+342,EX,Y,Maneki Cat,Neo Maneki Cat,,,Plus45,0,,
 343,RR,Y,Slug Jockey Cat,Slugcat,,,,0,,
 344,SR,Y,Orthos,Orthos CC,Artist Orthos CC,,GachaSR,1,Knockback10-Slow_Immune1-Mini_Surge10-Defense10-Attack10,
 345,UR,Y,Michelia,Michelia CC,Naptime Michelia CC,,UR,1,Target_Relic1-Curse_Immune1-Cost_Down10-Defense10-Attack10,
@@ -74,7 +74,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 372,RR,Y,Illya the Cat,Snow Faerie Illya,,,GachaRare,0,,
 373,RR,Y,Li'l Shirou,Li'l Shirou CC,,,,0,,
 374,EX,Y,Li'l Sakura,Li'l Sakura CC,,,,0,,
-375,EX,Y,Coin Cat,Macho Coin Cat,,,Plus45,0,,
+375,EX,Y,Coin Cat,Macho Coin Cat,,,Plus50,0,,
 376,RR,Y,Rover Cat,Rover Cat Mk II,Catellite,,GachaRare,1,Barrier_Breaker10-Curse_Immune1-Knockback_Resist10-Defense10-Attack10,
 377,SR,Y,Fencer Cat,Kendo Cat,The Kitty of Liberty,,GachaSR,1,Knockback10-Warp_Immune1-Curse_Resist10-Defense10-Attack10,
 378,UR,Y,Dark Mitama,Gothic Mitama,,,UR,0,,

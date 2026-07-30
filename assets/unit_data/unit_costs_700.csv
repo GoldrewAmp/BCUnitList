@@ -24,7 +24,7 @@ ID,LevelFormat,TrueXPCost,TrueMaterial1,TrueMaterialCount1,TrueMaterial2,TrueMat
 722,,,,,,,,,,,,,,,,,,,,,,,,,
 723,,1000000,epic_seed,1,yellow_fruit,5,,,,,,,,,,,,,,,,,,,
 724,Advent,200000,red_stone,15,green_stone,15,purple_gem,2,blue_gem,2,,,,,,,,,,,,,,,
-725,,,,,,,,,,,,,,,,,,,,,,,,,
+725,,1000000,blue_fruit,5,epic_fruit,2,aku_fruit,1,,,,,,,,,,,,,,,,,
 726,BadCollab,,,,,,,,,,,,,,,,,,,,,,,,
 727,,,,,,,,,,,,,,,,,,,,,,,,,
 728,UR,,,,,,,,,,,,,,,,,,,,,,,,

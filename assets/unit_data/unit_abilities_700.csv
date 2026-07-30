@@ -63,6 +63,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 724,2,750,4000,1640,120,1,25,43.33,F,,Behemoth_Slayer-Freeze_Immune-Knockback_Immune-Slow_Immune-Surge_Immune-Warp_Immune-Weaken_Immune
 725,0,4200,3000,1350,420,4,22,120,T,Aku-Traitless,Freeze-Long_Distance-Multi_Hit-Surge_Immune
 725,1,4200,4800,2160,420,4,22,120,T,Aku-Traitless,Freeze-Long_Distance-Multi_Hit-Surge_Immune
+725,2,4200,4800,2400,420,4,22,120,T,Aku-Traitless,Freeze-Long_Distance-Multi_Hit-Strong-Surge_Immune
 726,0,750,800,80,210,2,8,40,F,All,Slow-Surge
 726,1,750,800,80,210,2,8,40,F,All,Slow-Surge
 727,0,4425,4100,3300,400,3,16,120,T,Alien-Angel-Red,Colossus_Slayer-Massive_Damage-Multi_Hit-Omnistrike

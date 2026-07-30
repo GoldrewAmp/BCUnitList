@@ -72,7 +72,7 @@ ID,LevelFormat,TrueXPCost,TrueMaterial1,TrueMaterialCount1,TrueMaterial2,TrueMat
 170,,1000000,green_fruit,5,red_fruit,4,blue_fruit,4,yellow_fruit,4,epic_fruit,3,175-100-175-175-175,,,,,,,,,,,,
 171,,1000000,green_fruit,5,purple_fruit,5,red_fruit,5,yellow_fruit,6,epic_fruit,2,235-175-175-175-175,,,,,,,,,,,,
 172,UR,1000000,green_fruit,5,purple_fruit,5,blue_fruit,5,yellow_fruit,5,elder_fruit,1,,,,,,,,,,,,,
-173,,200000,epic_fruit,3,,,,,,,,,,,,,,,,,,,,,
+173,,200000,epic_fruit,3,,,,,,,,,165-165-165-165-165,,,,,,,,,,,,
 174,,1000000,epic_fruit,5,,,,,,,,,285-235-175,,,,,,,,,,,,
 175,,,,,,,,,,,,,,,,,,,,,,,,,
 176,Advent,,,,,,,,,,,,,,,,,,,,,,,,
