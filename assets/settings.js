@@ -106,11 +106,11 @@ const SETTINGS = {
             "Eva_Killer": 5
         },
         "def": {
-            "Colossus_Slayer": 1.3,
-            "Behemoth_Slayer": 1.4,
-            "Sage_Slayer": 2,
-            "Witch_Killer": 10,
-            "Eva_Killer": 5
+            "Colossus_Slayer": 0.7,
+            "Behemoth_Slayer": 0.6,
+            "Sage_Slayer": 0.5,
+            "Witch_Killer": 0.1,
+            "Eva_Killer": 0.2
         },
     },
     "abilityGroupings": [

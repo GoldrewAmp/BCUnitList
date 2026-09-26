@@ -12,3 +12,7 @@ Orb traits, ranks, effects, and abilities are added to the orb selection menu vi
 - `encoded_abilities`: Like with `encoded_types`, this is a version of the `abilities` array that uses only `a-z`, `A-Z`, and `_`. These names are the ones that should be used when referencing this orb in code or elsewhere in assets.
 
 The images are all stored as numbers to make saving and internal logic more efficient. This comes with the downside of needing to implement a save updater if trying to add a new trait/type/rank/ability anywhere other than the end of the array.
+
+Note: some ability orbs do not stack with regular abilities (e.g., the Colossus Slayer orb does not stack with the Colossus Slayer ability). If the `encoded_abilities` string for an ability orb is identical to the string used for an ability, the stat calculator will prevent the orb and ability from stacking, instead choosing the single largest multiplier.
+
+Note 2: Since there are currently no stat-based ability orbs that stack, ability orbs are not allowed to stack, instead taking the largest multiplier from the ability orbs. Trait orbs are allowed to stack.

@@ -8,14 +8,21 @@ on:
 permissions:
   contents: write
 
-jobs:          
+concurrency:
+  group: purge-and-minify
+  cancel-in-progress: true
+
+jobs:
   checkout-minify-push:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
       - uses: actions/setup-node@v3
         with:
-          node-version: '16'
+          node-version: '20'
 
       - name: Cache node_modules
         uses: actions/cache@v3
@@ -25,30 +32,56 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-node-modules-
 
+      - name: Fail on non-module script tags
+        run: |
+          fail=0
+          while IFS= read -r -d '' file; do
+            while IFS= read -r tag; do
+              if ! echo "$tag" | grep -qP 'type\s*=\s*"(module|importmap|application/ld\+json)"'; then
+                echo "::error file=$file::Non-module <script> tag found: $tag"
+                fail=1
+              fi
+            done < <(grep -oP '<script\b[^>]*>' "$file")
+          done < <(find . -type f -name "*.html" -print0)
+          exit $fail
+
       - run: sudo apt-get install -y optipng
       - name: Minify modified PNG images
         run: |
-          git fetch origin main
-          git diff --name-only origin/main...HEAD | grep '\.png$' | while read file; do
+          git diff --name-only ${{ github.event.before }} ${{ github.sha }} | grep '\.png$' | while read file; do
             if [ -f "$file" ]; then
               optipng -o7 "$file" > /dev/null 2>&1
             fi
           done
 
-      - run: npm install -g terser csso-cli html-minifier
-      - run: for i in $(find . -type f -name "*.js"); do terser $i --compress -o $i; done
-      - run: for i in $(find . -type f -name "*.css"); do csso $i -o $i; done
-      - run: for i in $(find . -type f -name "*.html"); do html-minifier --collapse-whitespace --remove-comments $i -o $i; done
-      
-      # Commit changes if files were modified
+      - run: npm install -g terser@5 csso-cli@4 html-minifier-terser@7
+      - run: for i in $(find . -type f -name "*.js"); do terser "$i" --compress -o "$i" || exit 1; done
+      - run: for i in $(find . -type f -name "*.css"); do csso "$i" -o "$i" || exit 1; done
+      - run: for i in $(find . -type f -name "*.html"); do html-minifier-terser --collapse-whitespace --remove-comments "$i" -o "$i" || exit 1; done
+      - name: Minify JSON files
+        run: |
+          for i in $(find . -type f -name "*.json" -not -path "./node_modules/*" -not -name "package*.json"); do
+            jq -c . "$i" > "$i.tmp" && mv "$i.tmp" "$i" || exit 1
+          done
+
+      - name: Ensure HTML validator config exists
+        run: |
+          if [ ! -f .htmlvalidate.json ] && [ ! -f .htmlvalidate.js ]; then
+            echo '{"extends": ["html-validate:recommended"]}' > .htmlvalidate.json
+          fi
+
+      - name: Validate HTML
+        run: npx html-validate@8 "**/*.html"
+
+      - name: Check for broken links
+        run: npx linkinator@6 . --recurse --skip "^(mailto:|tel:)"
+
       - name: Commit and Push changes
         run: |
-          # Set Git config for GitHub Actions
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          
-          # Check if there are changes and commit them
+
           git add .
           git diff --cached --quiet || git commit -m "Automated minify of ${{ github.sha }}"
-          
+
           git push --force -u origin main:pages

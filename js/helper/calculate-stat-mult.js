@@ -232,7 +232,7 @@ export function getAbilityOrb(ability, updatedData) {
     return updatedData.orb.filter(o =>
         o &&
         o.trait === 99
-        && ORB_MAP.abilities[o.type] === ability);
+        && ORB_MAP.encoded_abilities[o.type] === ability);
 }
 
 /**

@@ -80,15 +80,23 @@ export function calculateHealth(initialValue, updatedData, fixedData, calculator
         const subtraitIndex = SETTINGS.subTraits.indexOf(subtrait);
         const subtraitKillerAbility = SETTINGS.subTraitKillers[subtraitIndex];
 
-        if(hasAbility(subtraitKillerAbility, fixedData, updatedData, calculatorOptions.includeTalents, calculatorOptions.talentIgnoreForm)) {
-            health *= SETTINGS.subTraitEffectMult.def[subtraitKillerAbility] ?? 1;
+        const healthOptions = [1];
+        if (hasAbility(subtraitKillerAbility, fixedData, updatedData, calculatorOptions.includeTalents, calculatorOptions.talentIgnoreForm)) {
+            healthOptions.push(SETTINGS.subTraitEffectMult.def[subtraitKillerAbility]);
         }
+
+        if (calculatorOptions.includeOrbs) {
+            // @ts-ignore Type hints do not detect that filter prevents null orbs from being reduced
+            healthOptions.push(...getAbilityOrb(subtraitKillerAbility, updatedData).map(o => ORB_MAP.type_mults.def[subtraitKillerAbility][o.rank]));
+        }
+
+        health /= Math.min(...healthOptions);
     }
 
     if(calculatorOptions.includeOrbs) {
         if(calculatorOptions.targetSubTraits.includes("Colossus")) {
             // @ts-ignore Type hints do not detect that filter prevents null orbs from being reduced
-            health *= getAbilityOrb("Colossus Slayer", updatedData).reduce((prev, curr) => Math.max(prev, ORB_MAP.type_mults.def.Colossus_Slayer[curr.rank]), 1);
+            health *= getAbilityOrb("Colossus_Slayer", updatedData).reduce((prev, curr) => Math.max(prev, ORB_MAP.type_mults.def.Colossus_Slayer[curr.rank]), 1);
         }
     }
 
@@ -131,16 +139,18 @@ export function calculateDamage(initialValue, updatedData, fixedData, calculator
         const subtraitIndex = SETTINGS.subTraits.indexOf(subtrait);
         const subtraitKillerAbility = SETTINGS.subTraitKillers[subtraitIndex];
 
+        const damageOptions = [1];
         if(hasAbility(subtraitKillerAbility, fixedData, updatedData, calculatorOptions.includeTalents, calculatorOptions.talentIgnoreForm)) {
-            damage *= SETTINGS.subTraitEffectMult.atk[subtraitKillerAbility] ?? 1;
+            damageOptions.push(SETTINGS.subTraitEffectMult.atk[subtraitKillerAbility]);
         }
-    }
 
-    if(calculatorOptions.includeOrbs) {
-        if(calculatorOptions.targetSubTraits.includes("Colossus")) {
+        if (calculatorOptions.includeOrbs) {
             // @ts-ignore Type hints do not detect that filter prevents null orbs from being reduced
-            damage *= getAbilityOrb("Colossus Slayer", updatedData).reduce((prev, curr) => Math.max(prev, ORB_MAP.type_mults.atk.Colossus_Slayer[curr.rank]), 1);
+            damageOptions.push(...getAbilityOrb(subtraitKillerAbility, updatedData).map(o => ORB_MAP.type_mults.atk[subtraitKillerAbility][o.rank]));
         }
+
+        console.log(damageOptions);
+        damage *= Math.max(...damageOptions);
     }
 
     if(calculatorOptions.includeTalents) {
