@@ -46,8 +46,8 @@ const SETTINGS = {
     },
     "categoryTypes": ["collabs", "event_units", "gacha_non_uber", "gacha_seasonal", "gacha_uber", "other", "seasonal_events", "small_collabs", "story_units"],
     "traits": ["Red", "Floating", "Dark", "Metal", "Angel", "Alien", "Zombie", "Relic", "Aku", "Traitless"],
-    "subTraits": ["Behemoth", "Colossus", "Sage", "Witch", "Eva"],
-    "subTraitKillers": ["Behemoth_Slayer", "Colossus_Slayer", "Sage_Slayer", "Witch_Killer", "Eva_Killer"],
+    "subTraits": ["Behemoth", "Colossus", "Sage", "Witch", "Eva", "SoL", "UL"],
+    "subTraitKillers": ["Behemoth_Slayer", "Colossus_Slayer", "Sage_Slayer", "Witch_Killer", "Eva_Killer", "Boost_Stories_of_Legend", "Boost_Uncanny_Legends"],
     "targettingAbilities": ["Omnistrike", "Long_Distance", "Multi_Hit"],
     "statGrowth": {
         "rarity": {

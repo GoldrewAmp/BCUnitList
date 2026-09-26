@@ -149,7 +149,6 @@ export function calculateDamage(initialValue, updatedData, fixedData, calculator
             damageOptions.push(...getAbilityOrb(subtraitKillerAbility, updatedData).map(o => ORB_MAP.type_mults.atk[subtraitKillerAbility][o.rank]));
         }
 
-        console.log(damageOptions);
         damage *= Math.max(...damageOptions);
     }
 
