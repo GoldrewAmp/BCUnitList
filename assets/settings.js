@@ -1,8 +1,8 @@
 const SETTINGS = {
-    "version": "2.1.3",
-    "gameVersion": "15.5.1",
-    "unitCount": 871,
-    "skipImages": [339, 729, 732, 734, 739, 755, 761, 764, 770, 775, 782, 800, 802, 812, 816, 818, 821, 825, 838, 839, 855, 860],
+    "version": "2.1.4",
+    "gameVersion": "15.6",
+    "unitCount": 875,
+    "skipImages": [339, 729, 732, 734, 739, 755, 761, 764, 770, 775, 782, 800, 802, 812, 816, 818, 821, 825, 838, 839, 855, 860, 875],
     "maxLoadoutNameLength": 64,
     "chapters": {
         "eoc": {
@@ -37,9 +37,9 @@ const SETTINGS = {
         "costs": {
             "CGSxpAmt": 2000,
             "xpAmt": [
-                [0,500,1000,1500,2000,2500,3000,3500,4000,4500,500,100,2000,4000,5000,6000,7000,8000,9000, 10000],
-                [0,1000,2000,3000,4000,5000,6000,7000,8000,9000,1000,2000,4000,8000,10000,12000,14000,16000,18000, 20000],
-                [0,1000,2000,4000,8000,12000,16000,20000,24000,28000,1000,2000,4000,8000,16000,24000,32000,40000,48000,56000]
+                [0, 500, 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 500, 100, 2000, 4000, 5000, 6000, 7000, 8000, 9000, 10000],
+                [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 1000, 2000, 4000, 8000, 10000, 12000, 14000, 16000, 18000, 20000],
+                [0, 1000, 2000, 4000, 8000, 12000, 16000, 20000, 24000, 28000, 1000, 2000, 4000, 8000, 16000, 24000, 32000, 40000, 48000, 56000]
             ],
             "costTypes": [2, 0, 0, 1, 1, 1, 1, 1, 1, 1]
         }
@@ -120,7 +120,7 @@ const SETTINGS = {
         ["Mini_Wave", "Wave", "Wave_Shield", "Mini_Surge", "Surge", "Counter_Surge", "Explosion", "Conjure"],
         ["Single_Attack", "Area_Attack", "Multi_Hit", "Long_Distance", "Omnistrike"],
         ["Colossus_Slayer", "Behemoth_Slayer", "Sage_Slayer", "Witch_Killer", "Eva_Killer"],
-        ["Weaken_Immune", "Freeze_Immune", "Slow_Immune", "Knockback_Immune", "Warp_Immune", "Curse_Immune", "Toxic_Immune", "Wave_Immune", "Surge_Immune", "Explosion_Immune", "Shockwave_Immune"],
+        ["Weaken_Immune", "Freeze_Immune", "Slow_Immune", "Knockback_Immune", "Warp_Immune", "Curse_Immune", "Toxic_Immune", "Drain_Immune", "Wave_Immune", "Surge_Immune", "Explosion_Immune", "Shockwave_Immune"],
         ["Weaken_Resist", "Freeze_Resist", "Slow_Resist", "Knockback_Resist", "Warp_Resist", "Curse_Resist", "Toxic_Resist", "Wave_Resist", "Surge_Resist"],
         ["Defense", "Attack", "Move_Speed", "Cost_Down", "Recover_Speed", "Attack_Rate"]
     ]

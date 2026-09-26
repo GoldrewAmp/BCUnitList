@@ -8,6 +8,7 @@ import { initializeOrbSelection } from "./unit-table/orb/orb-selection.js";
 import SETTINGS from "../assets/settings.js";
 import createStatRow from "./unit-table/creation/create-stat-row.js";
 import createSearchModal, { openSearchModal } from "./unit-table/creation/create-search-modal.js";
+import COST_MAP from "../assets/cost-map.js";
 
 /**
  * @readonly
@@ -29,14 +30,14 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeOrbSelection();
     /** @type {HTMLInputElement} */ (document.querySelector("#ut-uf-input")).oninput = () => {
         /** @type {NodeListOf<HTMLParagraphElement>} */ (document.querySelectorAll(".evo-mat-needed")).forEach(p => {
-            const temp = p.dataset.alt;
-            p.dataset.alt = p.textContent ?? "";
-            p.textContent = temp ?? null;
-        });
+        const temp = p.dataset.alt;
+        p.dataset.alt = p.textContent ?? "";
+        p.textContent = temp ?? null;
+    });
     };
 
     window.addEventListener("portLoaded", initialize);
-    if(checkPort()) {
+    if (checkPort()) {
         window.dispatchEvent(new CustomEvent("portLoaded"));
     }
 });
@@ -58,10 +59,48 @@ function initialize() {
     /** @type {HTMLButtonElement} */ (document.querySelector("#search-extra")).onclick = () => openSearchModal((u) => loadSpecific(u.id));
 
     let target = window.localStorage.getItem("su");
-    if(!target || Number.isNaN(target)) {
+    if (!target || Number.isNaN(target)) {
         target = "0";
     }
     loadSpecific(parseInt(target));
+
+    createCustomEvoMatData();
+}
+
+/**
+ * Initializes elements to hold custom evo mat data
+ */
+function createCustomEvoMatData() {
+    const table = document.querySelector("#unit-border");
+    for (const row of COST_MAP) {
+        const evoMatWrapper = document.createElement("div");
+        evoMatWrapper.classList.add("cost-row");
+
+        for(const material of row) {
+            const wrapper = document.createElement("div");
+            wrapper.classList.add("evo-mat-wrapper");
+
+            if(material !== "") {
+                const imgSpacer = document.createElement("span");
+                imgSpacer.classList.add("evo-img-spacer");
+                
+                const img = document.createElement("img");
+                img.classList.add("evo-mat-icon");
+                img.src = `./assets/img/evo_mats/${material}.png`;
+                img.title = `${material.replaceAll("_", " ")} needed to fully evolve unit`;
+                imgSpacer.appendChild(img);
+
+                const evoAmtText = document.createElement("p");
+                evoAmtText.classList.add("evo-mat-needed");
+                evoAmtText.id = `custom-material-${material}`;
+
+                wrapper.append(imgSpacer, evoAmtText);
+            }
+            evoMatWrapper.appendChild(wrapper);
+        }
+
+        table.appendChild(evoMatWrapper);
+    }
 }
 
 let loadedObj = null;
@@ -73,11 +112,11 @@ let loadedLink = null;
 function loadSpecific(id) {
     loadedLink && loadedLink();
     loadedObj && loadedObj.remove();
-    
+
     const container = document.querySelector("#loading-content");
 
     REQUEST_TYPES.GET_ID_DATA(id, true).then((/** @type {import("./data/unit-data.js").UNIT_DATA|null} */ entry) => {
-        if(!entry) {
+        if (!entry) {
             console.error(`Missing unit data: ${id}`);
             return;
         }
@@ -98,7 +137,7 @@ function loadSpecific(id) {
         const talentBox = RowComponents.createTalentBox(entry.talents, entry.ultra_talents);
         const talentWrapper = wrapper.querySelector("#talent-wrapper");
         talentWrapper?.replaceChildren(talentBox);
-        if(entry.talents.length === 0 && entry.ultra_talents.length === 0) {
+        if (entry.talents.length === 0 && entry.ultra_talents.length === 0) {
             const noTalent = document.createElement("h4");
             noTalent.textContent = "No Talents";
             talentWrapper?.replaceChildren(noTalent);
@@ -106,7 +145,7 @@ function loadSpecific(id) {
         const orbBox = RowComponents.createOrbBox(entry.orb);
         const orbWrapper = wrapper.querySelector("#orb-wrapper");
         orbWrapper?.replaceChildren(orbBox);
-        if(entry.talents.length === 0 && entry.ultra_talents.length === 0) {
+        if (entry.talents.length === 0 && entry.ultra_talents.length === 0) {
             const noOrb = document.createElement("h4");
             noOrb.textContent = "No Talent Orbs";
             orbWrapper?.replaceChildren(noOrb);
@@ -117,7 +156,7 @@ function loadSpecific(id) {
         document.querySelector("#ut-uf-checkbox")?.classList.toggle("hidden", entry.rarity !== "UR");
         /** @type {HTMLDivElement} */ (document.querySelector("#rarity-wrapper")).textContent = parseKebabCase(RARITY_MAP[entry.rarity]);
         document.querySelector("#catseye-wrapper")?.classList.toggle("hidden", entry.rarity === "N");
-        if(entry.rarity !== "N") {
+        if (entry.rarity !== "N") {
             /** @type {HTMLImageElement} */ (document.querySelector("#catseye-img")).src = `./assets/img/evo_mats/${RARITY_MAP[entry.rarity].replace("-", "_")}_catseye.png`;
         }
         document.querySelector("#dark-wrapper")?.classList.toggle("hidden", entry.rarity !== "UR");
@@ -159,45 +198,20 @@ function setSpecificCost(cost, rarity) {
     setupCostValue("xp-30", cost.lvl30XP, cost.ultra.lvl30XP);
     setupCostValue("xp-max", cost.lvlMaxXP, cost.ultra.lvlMaxXP);
     setupCostValue("np", cost.maxNP, cost.ultra.maxNP);
-    if(rarity !== "N") {
+    if (rarity !== "N") {
         setupCostValue("catseye", cost[`catseye_${rarity}`], cost.ultra[`catseye_${rarity}`]);
     }
-    if(rarity === "UR") {
+    if (rarity === "UR") {
         setupCostValue("dark-catseye", cost.catseye_dark, cost.ultra.catseye_dark);
     }
 
-    setupCostValue("green-fruit", cost.green_fruit, cost.ultra.green_fruit);
-    setupCostValue("purple-fruit", cost.purple_fruit, cost.ultra.purple_fruit);
-    setupCostValue("red-fruit", cost.red_fruit, cost.ultra.red_fruit);
-    setupCostValue("blue-fruit", cost.blue_fruit, cost.ultra.blue_fruit);
-    setupCostValue("yellow-fruit", cost.yellow_fruit, cost.ultra.yellow_fruit);
-    setupCostValue("epic-fruit", cost.epic_fruit, cost.ultra.epic_fruit);
-    setupCostValue("elder-fruit", cost.elder_fruit, cost.ultra.elder_fruit);
-    setupCostValue("aku-fruit", cost.aku_fruit, cost.ultra.aku_fruit);
-    setupCostValue("gold-fruit", cost.gold_fruit, cost.ultra.gold_fruit);
-
-    setupCostValue("green-seed", cost.green_seed, cost.ultra.green_seed);
-    setupCostValue("purple-seed", cost.purple_seed, cost.ultra.purple_seed);
-    setupCostValue("red-seed", cost.red_seed, cost.ultra.red_seed);
-    setupCostValue("blue-seed", cost.blue_seed, cost.ultra.blue_seed);
-    setupCostValue("yellow-seed", cost.yellow_seed, cost.ultra.yellow_seed);
-    setupCostValue("epic-seed", cost.epic_seed, cost.ultra.epic_seed);
-    setupCostValue("elder-seed", cost.elder_seed, cost.ultra.elder_seed);
-    setupCostValue("aku-seed", cost.aku_seed, cost.ultra.aku_seed);
-    setupCostValue("gold-seed", cost.gold_seed, cost.ultra.gold_seed);
-    
-    setupCostValue("green-gem", cost.green_gem, cost.ultra.green_gem);
-    setupCostValue("purple-gem", cost.purple_gem, cost.ultra.purple_gem);
-    setupCostValue("red-gem", cost.red_gem, cost.ultra.red_gem);
-    setupCostValue("blue-gem", cost.blue_gem, cost.ultra.blue_gem);
-    setupCostValue("yellow-gem", cost.yellow_gem, cost.ultra.yellow_gem);
-
-    setupCostValue("green-stone", cost.green_stone, cost.ultra.green_stone);
-    setupCostValue("purple-stone", cost.purple_stone, cost.ultra.purple_stone);
-    setupCostValue("red-stone", cost.red_stone, cost.ultra.red_stone);
-    setupCostValue("blue-stone", cost.blue_stone, cost.ultra.blue_stone);
-    setupCostValue("yellow-stone", cost.yellow_stone, cost.ultra.yellow_stone);
-    setupCostValue("epic-stone", cost.epic_stone, cost.ultra.epic_stone);
+    for (const row of COST_MAP) {
+        for(const material of row) {
+            if(material !== "") {
+                setupCostValue(`custom-material-${material}`, cost[material], cost.ultra[material]);
+            }
+        }
+    }
 }
 
 /**
@@ -218,5 +232,5 @@ function setupCostValue(target, value, ultraValue = null) {
  * @returns {string} A Capital Case string (with spaces).
  */
 function parseKebabCase(str) {
-    return str.replaceAll(/\-[a-z]/g, m => ` ${m[1].toUpperCase()}`).replace(/^[a-z]/, m => m[0].toUpperCase());    
+    return str.replaceAll(/\-[a-z]/g, m => ` ${m[1].toUpperCase()}`).replace(/^[a-z]/, m => m[0].toUpperCase());
 }

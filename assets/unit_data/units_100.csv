@@ -95,7 +95,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 193,EX,N,Nakamura Kanae,Queen Kanae,,,,0,,
 194,UR,Y,Akira,Shadow Akira,Inferno Akira,,UR,2,Freeze10-Strengthen10-Survive10-Defense10-Attack10,Target_Aku1-Surge10
 195,UR,Y,Mekako Saionji,Dr. Mekako,Mission Control Mekako,,UR,2,Weaken10-Knockback10-Survive10-Defense10-Attack10,Target_Angel1-Dodge10
-196,UR,Y,Catman,Dark Catman,Ultimate Catman,,UR,1,Dodge10-Warp_Immune1-Freeze_Immune1-Defense10-Attack10,
+196,UR,Y,Catman,Dark Catman,Ultimate Catman,Catman Forever,UR,1,Dodge10-Warp_Immune1-Freeze_Immune1-Defense10-Attack10,
 197,RR,Y,Psychocat,Neo Psychocat,Corrupted Psychocat,,GachaRare,1,Weaken10-Slow10-Freeze_Resist10-Target_Zombie1-Defense10,
 198,RR,Y,Onmyoji Cat,Magica Cat,Thaumaturge Cat,,GachaRare,1,Freeze_Resist10-Curse_Resist10-Wave_Immune1-Defense10-Attack10,
 199,SR,Y,Surfer Cat,Castaway Cat,Seafarer Cat,,GachaSR,1,Freeze10-Warp_Immune1-Curse_Resist10-Defense10-Attack10,

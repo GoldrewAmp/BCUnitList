@@ -188,6 +188,10 @@ td.row-id {
     align-items: center;
     justify-content: center;
     width: 100%;
+    border-top: 1px solid var(--rarity-border);
+}
+.cost-row:nth-of-type(2n) {
+    background-color: var(--rarity-bg2);
 }
 
 #xp-np-catseye-cost {

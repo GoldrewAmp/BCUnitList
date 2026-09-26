@@ -1,7 +1,7 @@
 ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 300,EX,Y,Li'l Homura,Li'l Magical Girl Homura,Li'l Devil Homura,,,0,,
 301,RR,Y,Kyubey Cat,Tank Kyubey Cat,,,,0,,
-302,UR,Y,Lilith Cat,Succubus Cat,Queen Succubus Cat,,UR,0,,
+302,UR,Y,Lilith Cat,Succubus Cat,Queen Succubus Cat,,UR,1,Mini_Wave10-Surge_Immune1-Freeze_Immune1-Defense10-Attack10,
 303,RR,Y,Food Stall Cat,Delivery Cat,Cafeteria Cat,,,0,,
 304,UR,Y,Mighty Kat-A-Pult,CAT-6 Siege Engine,CAT-8 Behemoth,CAT-10 Gigapult,UR,1,Slow10-Wave10-Freeze_Resist10-Defense10-Attack10,
 305,UR,Y,Mighty Drednot,B.C.S. Lionheart,B.C.S. Tigerclaw,B.C.S. Beartooth,UR,1,Dodge10-Weaken_Resist10-Freeze_Resist10-Soulstrike1-Defense10-Attack10,
@@ -35,7 +35,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 333,UR,Y,Shadow Gao,Diabolic Gao,,,UR,0,,
 334,UR,Y,Trickster Himeyuri,Himeyuri Ninetails,Fox Queen Himeyuri,,UR,2,Target_Relic1-Curse_Immune1-Freeze_Resist10-Defense10-Attack10,Mini_Surge10-Cost_Down10
 335,UR,Y,Sea Maiden Ruri,Sea Mistress Ruri,Mer-Queen Ruri,,UR,2,Target_Relic1-Curse_Immune1-Slow_Resist10-Defense10-Attack10,Dodge10-Move_Speed10-Freeze_Immune1
-336,UR,Y,Queen Reika,Pharaoh Reika,Eternal Reika,,UR,2,Target_Relic1-Curse_Immune1-Slow_Resist10-Defense10-Attack10,Sage_Slayer1-Attack_Frequency_Up10-Slow10
+336,UR,Y,Queen Reika,Pharaoh Reika,Eternal Reika,,UR,2,Target_Relic1-Curse_Immune1-Slow_Resist10-Defense10-Attack10,Sage_Slayer1-Attack_Rate10-Slow10
 337,UR,Y,HMS Princess,HMS Princess CC,HMS Princess II CC,,UR,1,Survive10-Weaken_Immune1-Wave_Immune1-Defense10-Attack10,
 338,UR,Y,Imagawa Yoshimoto,Wargod Yoshimoto,Immortal Yoshimoto,,UR,2,Target_Aku1-Survive10-Freeze_Resist10-Defense10-Attack10,Counter_Surge1-Surge_Resist10-Cost_Down10
 339,EX,Y,Iron Wall Cat,,,,Summon,0,,
@@ -50,7 +50,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 348,RR,N,Gudetama Plate,Gudetama Bacon Plate,,,GachaRare,0,,
 349,SR,N,Gudegude Pudding,Gudegude à la mode,,,GachaSR,0,,
 350,UR,N,Nisetama Army,Nisetama Cat Army,,,UR,0,,
-351,UR,Y,Twinstars,"Twinstars, type Φ",Divine Twinstars Φ,,UR,1,Curse_Immune1-Slow10-Wave_Resist10-Defense10-Attack10,Savage_Blow10-Slow_Immune1-Cost_Down10
+351,UR,Y,Twinstars,"Twinstars, type Φ",Divine Twinstars Φ,,UR,2,Curse_Immune1-Slow10-Wave_Resist10-Defense10-Attack10,Savage_Blow10-Slow_Immune1-Cost_Down10
 352,EX,Y,Hermit Cat,Grandmaster Cat,Masked Grandmaster Cat,,,0,,
 353,RR,N,Cat Slave Chocolate,Cat and Chocolate,Chocolate Cat,,,0,,
 354,UR,Y,Seashore Kai,"Seashore Kai, type μ",,,UR,0,,

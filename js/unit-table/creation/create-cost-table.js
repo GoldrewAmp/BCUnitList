@@ -1,5 +1,7 @@
 //@ts-check
 
+import COST_MAP from "../../../assets/cost-map.js";
+
 /**
  * Creates a cost table based on the provided data.
  * @param {import("../../helper/find-costs").MATERIAL_COSTS} costData The cost data to use for the table.
@@ -28,7 +30,7 @@ export default function createTableFromData(costData, name) {
     title.textContent = name;
     titleWrapper.appendChild(title);
 
-    if(hasUbers) {
+    if (hasUbers) {
         const uberToggleFilter = document.createElement("input");
         uberToggleFilter.classList.add("ut-uf-included");
         uberToggleFilter.title = "Exclude evolution materials that require dark catseyes to use";
@@ -49,81 +51,48 @@ export default function createTableFromData(costData, name) {
     const xpNPWrapper = document.createElement("div");
     xpNPWrapper.classList.add("upgrade-cost-row");
     xpNPWrapper.append(
-        createLabelledImageEvoBox("./assets/img/evo_mats/xp.png", "XP needed to perform all evolutions", "p-img", "EVO", costData.formXP, costData.ultra.formXP, hasUbers),
-        createLabelledImageEvoBox("./assets/img/evo_mats/xp.png", "XP needed to level all units up to level 30", "p-img", "30", costData.lvl30XP, costData.ultra.lvl30XP),
-        createLabelledImageEvoBox("./assets/img/evo_mats/xp.png", "XP needed to level all units to their maximum level", "p-img", "MAX", costData.lvlMaxXP, costData.ultra.lvlMaxXP, hasUbers),
-        createEvoBox("./assets/img/evo_mats/np.png", "NP needed for all talents", "p-img", costData.maxNP, costData.ultra.maxNP, hasUbers),
+        createLabelledImageEvoBox("./assets/img/evo_mats/XP.png", "XP needed to perform all evolutions", "p-img", "EVO", costData.formXP, costData.ultra.formXP, hasUbers),
+        createLabelledImageEvoBox("./assets/img/evo_mats/XP.png", "XP needed to level all units up to level 30", "p-img", "30", costData.lvl30XP, costData.ultra.lvl30XP),
+        createLabelledImageEvoBox("./assets/img/evo_mats/XP.png", "XP needed to level all units to their maximum level", "p-img", "MAX", costData.lvlMaxXP, costData.ultra.lvlMaxXP, hasUbers),
+        createEvoBox("./assets/img/evo_mats/NP.png", "NP needed for all talents", "p-img", costData.maxNP, costData.ultra.maxNP, hasUbers),
         createEvoBox("./assets/img/orb/empty-orb.png", "S-rank orbs needed to fill all talent orb slots", "s-rank", costData.sOrb, costData.ultra.sOrb, hasUbers)
     );
 
     const catseyeWrapper = document.createElement("div");
     catseyeWrapper.classList.add("upgrade-cost-row");
     catseyeWrapper.append(
-        createEvoBox("./assets/img/evo_mats/special_catseye.png", "Special catseyes needed to fully level all units", "catseye", costData.catseye_EX, costData.ultra.catseye_EX),
-        createEvoBox("./assets/img/evo_mats/rare_catseye.png", "Rare catseyes needed to fully level all units", "catseye", costData.catseye_RR, costData.ultra.catseye_RR),
-        createEvoBox("./assets/img/evo_mats/super_rare_catseye.png", "Super Rare catseyes needed to fully level all units", "catseye", costData.catseye_SR, costData.ultra.catseye_SR),
-        createEvoBox("./assets/img/evo_mats/uber_rare_catseye.png", "Uber Rare catseyes needed to fully level all units", "catseye", costData.catseye_UR, costData.ultra.catseye_UR),
-        createEvoBox("./assets/img/evo_mats/legend_rare_catseye.png", "Legend Rare catseyes needed to fully level all units", "catseye", costData.catseye_LR, costData.ultra.catseye_LR),
-        createEvoBox("./assets/img/evo_mats/dark_catseye.png", "Dark catseyes needed to reach level 60 on all units", "catseye", costData.catseye_dark, costData.ultra.catseye_dark, hasUbers)
+        createEvoBox("./assets/img/evo_mats/Special_Catseye.png", "Special catseyes needed to fully level all units", "catseye", costData.catseye_EX, costData.ultra.catseye_EX),
+        createEvoBox("./assets/img/evo_mats/Rare_Catseye.png", "Rare catseyes needed to fully level all units", "catseye", costData.catseye_RR, costData.ultra.catseye_RR),
+        createEvoBox("./assets/img/evo_mats/Super_Rare_Catseye.png", "Super Rare catseyes needed to fully level all units", "catseye", costData.catseye_SR, costData.ultra.catseye_SR),
+        createEvoBox("./assets/img/evo_mats/Uber_Rare_Catseye.png", "Uber Rare catseyes needed to fully level all units", "catseye", costData.catseye_UR, costData.ultra.catseye_UR),
+        createEvoBox("./assets/img/evo_mats/Legend_Rare_Catseye.png", "Legend Rare catseyes needed to fully level all units", "catseye", costData.catseye_LR, costData.ultra.catseye_LR),
+        createEvoBox("./assets/img/evo_mats/Dark_Catseye.png", "Dark catseyes needed to reach level 60 on all units", "catseye", costData.catseye_dark, costData.ultra.catseye_dark, hasUbers)
     );
 
-    const catfruitWrapper = document.createElement("div");
-    catfruitWrapper.classList.add("upgrade-cost-row");
-    catfruitWrapper.append(
-        createEvoBox("./assets/img/evo_mats/green_fruit.png", "Green Catfruit needed to fully evolve all units", "big-fruit", costData.green_fruit, costData.ultra.green_fruit, hasUbers),
-        createEvoBox("./assets/img/evo_mats/purple_fruit.png", "Purple Catfruit needed to fully evolve all units", "big-fruit", costData.purple_fruit, costData.ultra.purple_fruit, hasUbers),
-        createEvoBox("./assets/img/evo_mats/red_fruit.png", "Red Catfruit needed to fully evolve all units", "big-fruit", costData.red_fruit, costData.ultra.red_fruit, hasUbers),
-        createEvoBox("./assets/img/evo_mats/blue_fruit.png", "Blue Catfruit needed to fully evolve all units", "big-fruit", costData.blue_fruit, costData.ultra.blue_fruit, hasUbers),
-        createEvoBox("./assets/img/evo_mats/yellow_fruit.png", "Yellow Catfruit needed to fully evolve all units", "big-fruit", costData.yellow_fruit, costData.ultra.yellow_fruit, hasUbers),
-        createEvoBox("./assets/img/evo_mats/epic_fruit.png", "Epic Catfruit needed to fully evolve all units", "big-fruit", costData.epic_fruit, costData.ultra.epic_fruit, hasUbers),
-        createEvoBox("./assets/img/evo_mats/elder_fruit.png", "Elder Catfruit needed to fully evolve all units", "big-fruit", costData.elder_fruit, costData.ultra.elder_fruit, hasUbers),
-        createEvoBox("./assets/img/evo_mats/aku_fruit.png", "Aku Catfruit needed to fully evolve all units", "big-fruit", costData.aku_fruit, costData.ultra.aku_fruit, hasUbers),
-        createEvoBox("./assets/img/evo_mats/gold_fruit.png", "Gold Catfruit needed to fully evolve all units", "big-fruit", costData.gold_fruit, costData.ultra.gold_fruit, hasUbers)
-    );
+    collapsible.append(xpNPWrapper, catseyeWrapper);
+    for(const row of COST_MAP) {
+        const evoMatWrapper = document.createElement("div");
+        evoMatWrapper.classList.add("upgrade-cost-row");
+        evoMatWrapper.append(...row.map(e => {
+            if(e == "") {
+                const gap = document.createElement("span");
+                gap.classList.add("evo-mat-wrapper");
+                return gap;
+            }
+            
+            return createEvoBox(`./assets/img/evo_mats/${e}.png`,
+                                `${e.replaceAll("_", " ")} needed to fully evolve all units`,
+                                "evo-mat-icon",
+                                costData[e],
+                                costData.ultra[e],
+                                hasUbers);
+        }));
+        collapsible.appendChild(evoMatWrapper);
+    }
 
-    const seedWrapper = document.createElement("div");
-    seedWrapper.classList.add("upgrade-cost-row");
-    seedWrapper.append(
-        createEvoBox("./assets/img/evo_mats/green_seed.png", "Green Catfruit Seeds needed to fully evolve all units", "small-fruit", costData.green_seed, costData.ultra.green_seed, hasUbers),
-        createEvoBox("./assets/img/evo_mats/purple_seed.png", "Purple Catfruit Seeds needed to fully evolve all units", "small-fruit", costData.purple_seed, costData.ultra.purple_seed, hasUbers),
-        createEvoBox("./assets/img/evo_mats/red_seed.png", "Red Catfruit Seeds needed to fully evolve all units", "small-fruit", costData.red_seed, costData.ultra.red_seed, hasUbers),
-        createEvoBox("./assets/img/evo_mats/blue_seed.png", "Blue Catfruit Seeds needed to fully evolve all units", "small-fruit", costData.blue_seed, costData.ultra.blue_seed, hasUbers),
-        createEvoBox("./assets/img/evo_mats/yellow_seed.png", "Yellow Catfruit Seeds needed to fully evolve all units", "small-fruit", costData.yellow_seed, costData.ultra.yellow_seed, hasUbers),
-        createEvoBox("./assets/img/evo_mats/epic_seed.png", "Epic Catfruit Seeds needed to fully evolve all units", "small-fruit", costData.epic_seed, costData.ultra.epic_seed, hasUbers),
-        createEvoBox("./assets/img/evo_mats/elder_seed.png", "Elder Catfruit Seeds needed to fully evolve all units", "small-fruit", costData.elder_seed, costData.ultra.elder_seed, hasUbers),
-        createEvoBox("./assets/img/evo_mats/aku_seed.png", "Aku Catfruit Seeds needed to fully evolve all units", "small-fruit", costData.aku_seed, costData.ultra.aku_seed, hasUbers),
-        createEvoBox("./assets/img/evo_mats/gold_seed.png", "Gold Catfruit Seeds needed to fully evolve all units", "small-fruit", costData.gold_seed, costData.ultra.gold_seed, hasUbers)
-    );
-
-    const gemWrapper = document.createElement("div");
-    gemWrapper.classList.add("upgrade-cost-row");
-    const epicGap = document.createElement("span");
-    epicGap.classList.add("evo-mat-wrapper");
-
-    gemWrapper.append(
-        createEvoBox("./assets/img/evo_mats/green_gem.png", "Green Behemoth Gems needed to fully evolve all units", "big-rock", costData.green_gem, costData.ultra.green_gem, hasUbers),
-        createEvoBox("./assets/img/evo_mats/purple_gem.png", "Purple Behemoth Gems needed to fully evolve all units", "big-rock", costData.purple_gem, costData.ultra.purple_gem, hasUbers),
-        createEvoBox("./assets/img/evo_mats/red_gem.png", "Red Behemoth Gems needed to fully evolve all units", "big-rock", costData.red_gem, costData.ultra.red_gem, hasUbers),
-        createEvoBox("./assets/img/evo_mats/blue_gem.png", "Blue Behemoth Gems needed to fully evolve all units", "big-rock", costData.blue_gem, costData.ultra.blue_gem, hasUbers),
-        createEvoBox("./assets/img/evo_mats/yellow_gem.png", "Yellow Behemoth Gems needed to fully evolve all units", "big-rock", costData.yellow_gem, costData.ultra.yellow_gem, hasUbers),
-        epicGap
-    );
-
-    const stoneWrapper = document.createElement("div");
-    stoneWrapper.classList.add("upgrade-cost-row");
-    stoneWrapper.append(
-        createEvoBox("./assets/img/evo_mats/green_stone.png", "Green Behemoth Stones needed to fully evolve all units", "small-rock", costData.green_stone, costData.ultra.green_stone, hasUbers),
-        createEvoBox("./assets/img/evo_mats/purple_stone.png", "Purple Behemoth Stones needed to fully evolve all units", "small-rock", costData.purple_stone, costData.ultra.purple_stone, hasUbers),
-        createEvoBox("./assets/img/evo_mats/red_stone.png", "Red Behemoth Stones needed to fully evolve all units", "small-rock", costData.red_stone, costData.ultra.red_stone, hasUbers),
-        createEvoBox("./assets/img/evo_mats/blue_stone.png", "Blue Behemoth Stones needed to fully evolve all units", "small-rock", costData.blue_stone, costData.ultra.blue_stone, hasUbers),
-        createEvoBox("./assets/img/evo_mats/yellow_stone.png", "Yellow Behemoth Stones needed to fully evolve all units", "small-rock", costData.yellow_stone, costData.ultra.yellow_stone, hasUbers),
-        createEvoBox("./assets/img/evo_mats/epic_stone.png", "Epic Behemoth Stones needed to fully evolve all units", "small-rock", costData.epic_stone, costData.ultra.epic_stone, hasUbers)
-    );
-
-    collapsible.append(xpNPWrapper, catseyeWrapper, catfruitWrapper, seedWrapper, gemWrapper, stoneWrapper);
     wrapper.append(titleWrapper, collapsible);
 
-    if(window.localStorage.getItem("s2") === "1") {
+    if (window.localStorage.getItem("s2") === "1") {
         collapseBox.click();
     }
 
@@ -157,7 +126,7 @@ function createEvoBox(img, title, imgClass, baseAmt, ultraShift, hasToggle = fal
     const evoTotal = document.createElement("p");
     evoTotal.classList.add("evo-mat-needed");
     evoTotal.textContent = baseAmt.toLocaleString();
-    if(hasToggle) {
+    if (hasToggle) {
         evoWrapper.addEventListener("toggle-dark", () => {
             evoTotal.classList.toggle("lightened");
             const numberDisplay = evoTotal.classList.contains("lightened") ? (baseAmt - ultraShift) : baseAmt;
@@ -202,7 +171,7 @@ function createLabelledImageEvoBox(img, title, imgClass, imgSubtext, baseAmt, ul
     const evoTotal = document.createElement("p");
     evoTotal.classList.add("evo-mat-needed");
     evoTotal.textContent = baseAmt.toLocaleString();
-    if(hasToggle) {
+    if (hasToggle) {
         evoWrapper.addEventListener("toggle-dark", () => {
             evoTotal.classList.toggle("lightened");
             const numberDisplay = evoTotal.classList.contains("lightened") ? (baseAmt - ultraShift) : baseAmt;
@@ -242,11 +211,11 @@ export function createAbilityTableFromData(xpAmt) {
 
     const xpRow = document.createElement("div");
 
-    xpRow.appendChild(createLabelledImageEvoBox("./assets/img/evo_mats/xp.png", "XP needed to level all units to their maximum level", "p-img", "MAX", xpAmt, 0, false));
+    xpRow.appendChild(createLabelledImageEvoBox("./assets/img/evo_mats/XP.png", "XP needed to level all units to their maximum level", "p-img", "MAX", xpAmt, 0, false));
     collapsible.appendChild(xpRow);
     wrapper.append(titleWrapper, collapsible);
 
-    if(window.localStorage.getItem("s2") === "1") {
+    if (window.localStorage.getItem("s2") === "1") {
         collapseBox.click();
     }
 

@@ -79,6 +79,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 732,0,0,0,2250,800,1,0,0,T,All,Dodge-Kamikaze-Knockback-Shockwave_Immune-Slow
 733,0,4050,2800,1100,450,5,9,140,T,Floating-Zombie,Conjure-Weaken-Zombie_Killer
 733,1,4050,3300,1400,450,5,9,140,T,Floating-Zombie,Conjure-Weaken-Zombie_Killer
+733,2,4050,3960,1400,450,5,9,140,T,Floating-Zombie,Conjure-Freeze_Immune-Massive_Damage-Weaken-Zombie_Killer
 734,0,0,0,2250,800,1,0,0,T,All,Dodge-Kamikaze-Shockwave_Immune-Slow
 735,0,1950,470,160,150,1,8,31,T,Dark-Red-Traitless,Knockback_Immune-Strong-Weaken_Immune
 735,1,1950,470,160,150,1,8,31,T,Dark-Red-Traitless,Knockback_Immune-Strong-Weaken_Immune

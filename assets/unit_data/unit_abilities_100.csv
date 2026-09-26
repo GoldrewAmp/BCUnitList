@@ -260,6 +260,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 196,0,5520,3950,2500,440,5,12,156.67,T,Alien-Floating,Massive_Damage
 196,1,5520,3950,2500,440,5,12,156.67,T,Alien-Angel,Massive_Damage
 196,2,5520,3950,2500,440,5,12,156.67,T,Alien-Relic,Curse_Immune-Massive_Damage
+196,3,5520,5250,2500,440,5,12,123.33,T,Alien-Angel-Relic,Curse_Immune-Drain_Immune-Massive_Damage
 197,0,525,380,50,365,3,6,16.67,F,Alien,Slow
 197,1,525,440,60,365,3,6,16.67,F,Alien,Slow
 197,2,525,560,60,365,3,12,16.67,F,Alien,Slow

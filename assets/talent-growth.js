@@ -14,7 +14,7 @@ const TALENT_GROWTH_MAP = {
         "19": { "Defense": 0.08, "Attack": 0.08, "Recover_Speed": [10, 5] },
         "20": { "Defense": 0.08, "Attack": 0.08 },
         "21": { "Defense": 0.08, "Attack": 0.08 },
-        "22": { "Defense": 0.08, "Attack": 0.08 },
+        "22": { "Defense": 0.08 },
         "23": { "Defense": 0.08, "Attack": 0.08 },
         "24": { "Defense": 0.08, "Attack": 0.08, "Cost_Down": 75 },
         "34": { "Cost_Down": 60 },

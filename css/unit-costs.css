@@ -1,8 +1,5 @@
-.catseye, .big-fruit, .big-rock, .s-rank {
+.catseye, .evo-mat-icon, .s-rank {
     height: 48px;
-}
-.small-fruit, .small-rock {
-    height: 32px;
 }
 
 .p-img {

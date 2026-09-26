@@ -38,7 +38,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 436,UR,Y,Nobiluga,Nobilan Pasalan,Mystican Pasalan,,UR,1,Strong1-Survive10-Toxic_Immune1-Defense10-Attack10,
 437,EX,Y,Cat God the Great,Cat God the Awesome,Cat God the Golden,,,1,Weaken10-Dodge10-Curse_Immune1-Defense10-Attack10,
 438,UR,Y,Waverider Kuu,"Waverider Kuu, type γ",,,UR,0,,
-439,UR,Y,Empress Chronos,Chronos the Infinite,Almighty Chronos,,UR,1,Curse_Resist10-Slow_Resist10-Move_Speed10-Defense10-Attack10,
+439,UR,Y,Empress Chronos,Chronos the Infinite,Almighty Chronos,,UR,2,Curse_Resist10-Slow_Resist10-Move_Speed10-Defense10-Attack10,Surge10-Surge_Immune1-Colossus_Slayer1
 440,UR,Y,Bebe,Nagisa & Cat,Law of Cycles Nagisa,,UR,0,,
 441,UR,Y,D'arktanyan,Valiant D'arktanyan,,,UR,0,,
 442,RR,Y,Lone Cat and Kitten,Vendor Cat and Kitten,Tourist Cat,,,0,,
@@ -48,7 +48,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 446,SR,Y,Backhoe Cat,Power Backhoe Cat,Neo Backhoe Cat,,GachaSR,0,,
 447,SR,Y,Miter Saw Cat,Power Saw Cat,Neo Saw Cat,,GachaSR,0,,
 448,LR,Y,Musashi Miyamoto,Wargod Miyamoto,Immortal Miyamoto,,LR,0,,
-449,LR,Y,Jeanne,Jeanne ψ,Divine Jeanne ψ,,LR,1,,
+449,LR,Y,Jeanne,Jeanne ψ,Divine Jeanne ψ,,LR,0,,
 450,LR,Y,High Lord Babel,Babel the Darkflame,God-Emperor Babel,,LR,0,,
 451,LR,Y,Ushiwakamaru,Colossal Benkei,,,LR,0,,
 452,RR,Y,Primordial Cat,Modern Cat,Future Cat,,,0,,

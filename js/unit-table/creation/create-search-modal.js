@@ -245,7 +245,7 @@ function displayResults(container, results) {
 
         const npImg = document.createElement("img");
         npImg.classList.add("advanced-np-img");
-        npImg.src = "./assets/img/evo_mats/np_token.png";
+        npImg.src = "./assets/img/evo_mats/NP_Token.png";
         talentReq.appendChild(npImg);
 
         const utReq = document.createElement("div");
@@ -254,11 +254,11 @@ function displayResults(container, results) {
 
         const npImg2 = document.createElement("img");
         npImg2.classList.add("advanced-np-img");
-        npImg2.src = "./assets/img/evo_mats/np_token.png";
+        npImg2.src = "./assets/img/evo_mats/NP_Token.png";
 
         const darkImg = document.createElement("img");
         darkImg.classList.add("advanced-dark-img");
-        darkImg.src = "./assets/img/evo_mats/dark_catseye.png";
+        darkImg.src = "./assets/img/evo_mats/Dark_Catseye.png";
 
         talentReq.classList.toggle("advanced-resource", !(!results[key].forms[maxValidForm][0] && results[key].forms[maxValidForm][1]));
         utReq.classList.toggle("advanced-resource", !(!results[key].forms[maxValidForm][0] && !results[key].forms[maxValidForm][1]));

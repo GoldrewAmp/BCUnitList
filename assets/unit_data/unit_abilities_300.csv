@@ -188,7 +188,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 368,1,4500,3600,2310,390,4,10,126.67,T,,Long_Distance-Multi_Hit-Strengthen
 369,0,570,760,100,155,3,10,16.67,F,Floating,Strong
 369,1,570,760,100,155,3,10,16.67,F,Floating,Strong
-369,2,570,1140,100,155,3,10,16.67,F,Floating,Curse_Immune-Freeze_Immune-Knockback_Immune-Slow_Immune-Strong-Warp_Immune-Wave_Immune-Weaken_Immune
+369,2,570,1140,100,155,3,10,16.67,F,Floating,Curse_Immune-Drain_Immune-Freeze_Immune-Knockback_Immune-Slow_Immune-Strong-Warp_Immune-Wave_Immune-Weaken_Immune
 370,0,540,820,127,165,4,10,16.67,F,,Critical
 370,1,540,820,127,165,4,10,16.67,F,,Critical
 370,2,540,1020,127,165,4,10,16.67,F,Metal,Critical-Knockback
