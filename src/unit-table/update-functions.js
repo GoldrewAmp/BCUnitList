@@ -1,7 +1,7 @@
 //@ts-check
 /* -------------------------- Update functions -------------------------- */
 
-import SETTINGS from "../../assets/settings.js";
+import SETTINGS from "../../public/settings.js";
 
 export const hideUnit = (/** @type {HTMLTableRowElement} */ r) => {
     const id = parseInt(r.querySelector(".row-id")?.textContent ?? "0");
@@ -19,13 +19,13 @@ export const resetUnit = (/** @type {HTMLTableRowElement} */ r) => {
     const id = parseInt(r.querySelector(".row-id")?.textContent ?? "0");
     const form = /** @type {HTMLTableRowElement} */ (r.querySelector(".row-image"));
     form.dataset.form = "0";
-    if(!SETTINGS.skipImages.includes(id)) {
+    if (!SETTINGS.skipImages.includes(id)) {
         /** @type {HTMLImageElement} */ (form.querySelector(".unit-icon")).src = `./assets/img/unit_icon/${id}_0.png`;
     }
     const name = /** @type {HTMLTableRowElement} */ (r.querySelector(".row-name"));
     name.textContent = name.dataset.normal_name ?? "UNDEFINED NAME";
 
-    /** @type {NodeListOf<HTMLInputElement>} */ (r.querySelectorAll(".level-select")).forEach(l => {l.value = l.min});
+    /** @type {NodeListOf<HTMLInputElement>} */ (r.querySelectorAll(".level-select")).forEach(l => { l.value = l.min });
 
     /** @type {NodeListOf<HTMLDivElement>} */ (r.querySelectorAll(".talent-box"))
         .forEach(t => {
@@ -54,7 +54,7 @@ export const resetUnit = (/** @type {HTMLTableRowElement} */ r) => {
 
 export const ownUnit = (/** @type {HTMLTableRowElement} */ r) => {
     const levelBox = /** @type {HTMLInputElement} */ (r.querySelector(".level-select.max-level"));
-    if(levelBox.value === "0") {
+    if (levelBox.value === "0") {
         levelBox.value = "1";
     }
 };
@@ -63,7 +63,7 @@ export const evolveUnit = (/** @type {HTMLTableRowElement} */ r) => {
     const id = parseInt(r.querySelector(".row-id")?.textContent ?? "0");
     const form = /** @type {HTMLTableRowElement} */ (r.querySelector(".row-image"));
     form.dataset.form = form.dataset.max_form;
-    if(!SETTINGS.skipImages.includes(id)) {
+    if (!SETTINGS.skipImages.includes(id)) {
         /** @type {HTMLImageElement} */ (form.querySelector(".unit-icon")).src = `./assets/img/unit_icon/${id}_${form.dataset.max_form}.png`;
     }
 
@@ -83,7 +83,7 @@ export const level50Unit = (/** @type {HTMLTableRowElement} */ r) => {
 
 export const levelMaxUnit = (/** @type {HTMLTableRowElement} */ r) => {
     const plusLevelBox = /** @type {HTMLInputElement} */ (r.querySelector(".level-select.max-plus-level"));
-    if(plusLevelBox) {
+    if (plusLevelBox) {
         plusLevelBox.value = plusLevelBox.max;
     }
 };

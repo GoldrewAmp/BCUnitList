@@ -1,10 +1,10 @@
 //@ts-check
 import Papa from "../papaparse5.5.2.min.js";
-import TALENT_NP_MAP from "../../assets/talent-np-map.js";
-import UT_NP_MAP from "../../assets/ut-np-map.js";
-import ORB_MAP from "../../assets/orb-map.js";
+import TALENT_NP_MAP from "../../public/talent-np-map.js";
+import UT_NP_MAP from "../../public/ut-np-map.js";
+import ORB_MAP from "../../public/orb-map.js";
 import { RARITY } from "../data/unit-data.js";
-import COST_MAP from "../../assets/cost-map.js";
+import COST_MAP from "../../public/cost-map.js";
 
 let levelingCost;
 let pause = false;
@@ -55,8 +55,8 @@ export default async function getCostsFor(unitList) {
         formXP: 0, lvl30XP: 0, lvlMaxXP: 0, maxNP: 0, sOrb: 0, catseye_EX: 0, catseye_RR: 0, catseye_SR: 0, catseye_UR: 0, catseye_LR: 0, catseye_dark: 0,
         ultra: {}, has_units: false, has_ubers: false
     };
-    for(const row of COST_MAP) {
-        for(const evoMat of row) {
+    for (const row of COST_MAP) {
+        for (const evoMat of row) {
             tableAllValues[evoMat] = 0;
         }
     }

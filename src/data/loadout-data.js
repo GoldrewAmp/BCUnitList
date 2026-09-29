@@ -9,7 +9,7 @@
  * 
  * @typedef FULL_LOADOUT
  * @property {string} title
- * @property {import("../data/unit-data").LOADOUT_UNIT_DATA[]} units
+ * @property {import("./unit-data").LOADOUT_UNIT_DATA[]} units
  * @property {number[]} forms
  * @property {[number, number, number]} baseLevels
  */
@@ -37,7 +37,7 @@ export default class LoadoutData {
     getLoadouts() {
         return this.#loadouts;
     }
-    
+
     /**
     * Updates an the loadout at the provided index to the provided values, or creates the loadout if there is no loadout at that index.
     * @param {number} index The index of the loadout to add or modify.

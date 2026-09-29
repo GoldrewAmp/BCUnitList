@@ -1,5 +1,5 @@
 //@ts-check
-import SETTINGS from "../../assets/settings.js";
+import SETTINGS from "../../public/settings.js";
 
 /**
  * @typedef {{level: number, plus: number}} ABILITY_LEVEL
@@ -30,7 +30,7 @@ export default class UpgradeData {
     getCGS() {
         return this.#cgs;
     }
-    
+
     /**
      * Gets an upgrade's value.
      * @param {number} index The index of the ability in the upgrade data.
@@ -55,13 +55,13 @@ export default class UpgradeData {
     getUpgradeCosts() {
         let xpAmt = 0;
 
-        if(!this.#cgs) {
+        if (!this.#cgs) {
             xpAmt += SETTINGS.abilities.costs.CGSxpAmt;
         }
 
-        for(let x = 0; x < this.#abilities.length; x++) {
+        for (let x = 0; x < this.#abilities.length; x++) {
             const costTable = SETTINGS.abilities.costs.xpAmt[SETTINGS.abilities.costs.costTypes[x]];
-            for(let y = this.#abilities[x].level; y < SETTINGS.abilities.levelCaps[x]; y++) {
+            for (let y = this.#abilities[x].level; y < SETTINGS.abilities.levelCaps[x]; y++) {
                 xpAmt += costTable[y];
             }
         }
