@@ -16,16 +16,16 @@ jobs:
   checkout-minify-push:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version: '26'
 
       - name: Cache node_modules
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ~/.npm
           key: ${{ runner.os }}-node-modules-${{ hashFiles('**/package-lock.json') }}
@@ -45,7 +45,7 @@ jobs:
           done < <(find . -type f -name "*.html" -print0)
           exit $fail
 
-      - run: sudo apt-get install -y optipng
+      - run: sudo apt-get update && sudo apt-get install -y optipng
       - name: Minify modified PNG images
         run: |
           git diff --name-only ${{ github.event.before }} ${{ github.sha }} | grep '\.png$' | while read file; do
@@ -54,10 +54,10 @@ jobs:
             fi
           done
 
-      - run: npm install -g terser@5 csso-cli@4 html-minifier-terser@7
+      - run: npm install -g terser@5 csso-cli@4 html-minifier-terser@8
       - run: for i in $(find . -type f -name "*.js"); do terser "$i" --compress -o "$i" || exit 1; done
       - run: for i in $(find . -type f -name "*.css"); do csso "$i" -o "$i" || exit 1; done
-      - run: for i in $(find . -type f -name "*.html"); do html-minifier-terser --collapse-whitespace --remove-comments "$i" -o "$i" || exit 1; done
+      - run: for i in $(find . -type f -name "*.html"); do html-minifier-terser --collapse-whitespace --collapse-boolean-attributes --remove-comments "$i" -o "$i" || exit 1; done
       - name: Minify JSON files
         run: |
           for i in $(find . -type f -name "*.json" -not -path "./node_modules/*" -not -name "package*.json"); do
@@ -71,10 +71,10 @@ jobs:
           fi
 
       - name: Validate HTML
-        run: npx html-validate@8 "**/*.html"
+        run: npx html-validate@11 "**/*.html"
 
       - name: Check for broken links
-        run: npx linkinator@6 . --recurse --skip "^(mailto:|tel:)"
+        run: npx linkinator@8 . --recurse --skip "^(mailto:|tel:)"
 
       - name: Commit and Push changes
         run: |
