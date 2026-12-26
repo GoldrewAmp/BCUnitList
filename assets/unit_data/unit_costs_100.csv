@@ -58,7 +58,7 @@ ID,LevelFormat,TrueXPCost,TrueMaterial1,TrueMaterialCount1,TrueMaterial2,TrueMat
 156,,,,,,,,,,,,,,,,,,,,,,,,,
 157,BadCollab,,,,,,,,,,,,,,,,,,,,,,,,
 158,,1000000,Purple_Fruit,7,Red_Fruit,4,Blue_Fruit,3,Yellow_Fruit,4,Epic_Fruit,3,100-100-175-175-175,2000000,Yellow_Gem,1,Blue_Stone,3,Purple_Stone,5,Purple_Fruit,3,,,
-159,,1000000,Green_Fruit,4,Purple_Fruit,3,Red_Fruit,4,Yellow_Fruit,7,Epic_Fruit,3,235-100-175-175-175,,,,,,,,,,,,
+159,,1000000,green_fruit,4,purple_fruit,3,red_fruit,4,yellow_fruit,7,epic_fruit,3,235-100-175-175-175,2000000,yellow_gem,2,gold_fruit,1,,,,,,,
 160,,500000,Yellow_Fruit,3,,,,,,,,,,,,,,,,,,,,,
 161,,1000000,Epic_Fruit,3,,,,,,,,,100-100-100-175-175,,,,,,,,,,,,
 162,BadCollab,,,,,,,,,,,,,,,,,,,,,,,,

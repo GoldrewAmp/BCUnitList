@@ -152,3 +152,14 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 880,1,5550,11500,950,350,1,10,333.33,T,Alien-Angel,Explosion-Explosion_Immune-Omnistrike-Slow-Strengthen-Strong-Wave_Immune
 881,0,4650,5000,2000,460,3,12,146.67,T,Alien-Floating,Barrier_Breaker-Freeze-Insane_Damage-Slow_Immune-Weaken_Immune
 881,1,4650,5600,2450,460,3,12,146.67,T,Alien-Floating,Barrier_Breaker-Freeze-Insane_Damage-Slow_Immune-Weaken_Immune
+882,0,450,500,200,140,2,20,20,T,Red,Knockback-Strong
+882,1,450,550,260,140,2,20,20,T,Red,Knockback-Strong
+883,0,450,400,80,320,3,12,20,T,Floating,Mini_Wave-Weaken
+883,1,450,450,100,320,3,12,20,T,Floating,Mini_Wave-Weaken
+884,0,150,220,6,110,1,8,8.67,T,Zombie,Resistant-Slow_Immune-Zombie_Killer
+884,1,150,270,6,110,1,8,8.67,T,Zombie,Resistant-Slow_Immune-Zombie_Killer
+885,0,450,500,50,140,3,10,26.67,F,All,
+885,1,1650,3450,300,230,2,22,26.67,T,Angel-Zombie,Critical-Omnistrike-Resistant-Wave_Immune-Zombie_Killer
+886,0,4500,2500,4000,400,3,12,100,T,Aku-Floating,Conjure-Curse_Immune-Dodge-Freeze-Knockback-Knockback_Immune-Long_Distance-Multi_Hit-Sage_Slayer-Shield_Pierce-Surge_Immune-Toxic_Immune
+886,1,4500,3000,6000,400,3,12,100,T,Aku-Floating,Conjure-Curse_Immune-Dodge-Freeze-Knockback-Knockback_Immune-Long_Distance-Multi_Hit-Sage_Slayer-Shield_Pierce-Surge_Immune-Toxic_Immune
+887,0,0,0,NaN,800,1,0,0,T,All,Dodge-Kamikaze-Shield_Pierce-Shockwave_Immune-Slow

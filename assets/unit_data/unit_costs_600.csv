@@ -59,7 +59,7 @@ ID,LevelFormat,TrueXPCost,TrueMaterial1,TrueMaterialCount1,TrueMaterial2,TrueMat
 657,,,,,,,,,,,,,,,,,,,,,,,,,
 658,Advent,200000,Purple_Stone,5,Red_Stone,5,,,,,,,,,,,,,,,,,,,
 659,Advent,200000,Blue_Stone,5,Green_Stone,5,,,,,,,,,,,,,,,,,,,
-660,,1000000,Green_Fruit,3,Yellow_Fruit,3,Epic_Fruit,4,,,,,,,,,,,,,,,,,
+660,,1000000,green_fruit,3,yellow_fruit,3,epic_fruit,4,,,,,100-235-100-175-175,,,,,,,,,,,,
 661,,,,,,,,,,,,,,,,,,,,,,,,,
 662,,,,,,,,,,,,,,,,,,,,,,,,,
 663,Advent,200000,Purple_Stone,15,Red_Stone,15,Blue_Stone,1,,,,,,,,,,,,,,,,,

@@ -40,7 +40,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 238,SR,Y,Rich Cat III,Rich Cat Sr.,Richest Cat,,GachaSR,0,,
 239,SR,Y,Sniper the Recruit,Sniper the Heavy,Sniper the Deadeye,,GachaSR,0,,
 240,UR,Y,Togeluga,Togelan Pasalan,Shishilan Pasalan,,UR,1,Mini_Wave10-Slow_Immune1-Weaken_Resist10-Defense10-Attack10,
-241,UR,Y,Frosty Kai,"Frosty Kai, type μ","Frostspirit Kai, type μ",,UR,0,,
+241,UR,Y,Frosty Kai,"Frosty Kai, type μ","Frostspirit Kai, type μ",,UR,1,Freeze10-Warp_Immune1-Barrier_Breaker10-Defense10-Attack10,
 242,UR,Y,Santa Kuu,"Santa Kuu, type γ",,,UR,0,,
 243,UR,Y,Holy Coppermine,"Holy Coppermine, type κ",,,UR,0,,
 244,RR,Y,A Gift of Cats,Cat's Gift,,,,0,,

@@ -40,7 +40,7 @@ ID,LevelFormat,TrueXPCost,TrueMaterial1,TrueMaterialCount1,TrueMaterial2,TrueMat
 238,,500000,Yellow_Seed,1,Epic_Fruit,5,,,,,,,,,,,,,,,,,,,
 239,,500000,Blue_Seed,1,Epic_Fruit,5,,,,,,,,,,,,,,,,,,,
 240,,1000000,Purple_Fruit,5,Red_Fruit,5,Blue_Fruit,6,Yellow_Fruit,5,Epic_Fruit,2,235-100-175-175-175,,,,,,,,,,,,
-241,,1000000,Blue_Fruit,3,Yellow_Fruit,3,Epic_Fruit,3,,,,,,,,,,,,,,,,,
+241,,1000000,blue_fruit,3,yellow_fruit,3,epic_fruit,3,,,,,235-100-235-175-175,,,,,,,,,,,,
 242,,,,,,,,,,,,,,,,,,,,,,,,,
 243,,,,,,,,,,,,,,,,,,,,,,,,,
 244,Salary,,,,,,,,,,,,,,,,,,,,,,,,

@@ -165,6 +165,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 159,0,4125,1520,1100,325,5,27,73.33,T,Angel,Massive_Damage
 159,1,4125,2540,1800,325,5,27,73.33,T,Angel,Massive_Damage
 159,2,4125,2540,2500,355,5,27,73.33,T,Angel,Massive_Damage
+159,3,4125,3300,2500,405,5,27,73.33,T,Angel,Explosion-Massive_Damage-Wave_Immune-Weaken_Immune
 160,0,1875,1400,530,315,4,7,63.33,T,Angel,Strong
 160,1,1875,1900,600,315,4,7,63.33,T,Angel,Strong
 160,2,1875,2400,600,340,4,12,63.33,T,Angel,Strong

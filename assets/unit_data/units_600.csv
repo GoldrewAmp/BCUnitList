@@ -59,7 +59,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 657,UR,Y,Iz the Dancer of Grief,Iz the Lady of Mourning,,,UR,0,,
 658,RR,Y,Ancient Egg: N101,Cinnabar Egg: N101,Courier Cat,,,0,,
 659,RR,Y,Ancient Egg: N102,Teal Egg: N102,Catarzan,,,0,,
-660,UR,Y,Sea Serpent Daliasan,Sea King Daliasan,God-Emperor Daliasan,,UR,0,,
+660,UR,Y,Sea Serpent Daliasan,Sea King Daliasan,God-Emperor Daliasan,,UR,1,Wave_Immune1-Survive10-Weaken_Immune1-Defense10-Attack10,
 661,UR,Y,Chronos the Bride,Wedding Chronos,,,UR,0,,
 662,SR,Y,Brainwashed Cow Cat,Brainwashed Giraffe Cat,Brainwashed Lion Cat,,GachaSR,0,,
 663,RR,Y,Ancient Egg: N103,Black Egg: N103,Gas Mask Cat,,,0,,
