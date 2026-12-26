@@ -36,7 +36,6 @@ export function initializeCategoryCreator(getCategories, modifyCategory, removeC
                 chipList.appendChild(chip);
             } else {
                 let pos = 0;
-                // @ts-ignore Why does it return an Element instead of an HTMLElement ahh
                 const targetID = chipList.children[pos].dataset.id;
                 while(pos < chipList.children.length && targetID && id > parseInt(targetID)) {
                     pos++;

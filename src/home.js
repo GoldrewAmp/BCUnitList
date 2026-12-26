@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const sidebarTabs = /** @type {HTMLDivElement[]} */ [...document.querySelectorAll(".sidebar-section")];
     const contentTabs = /** @type {HTMLDivElement[]} */ [...document.querySelectorAll("#home-content-wrapper .content-section")];
 
-    //@ts-ignore Why does ts not allow click events on generic elements?
     sidebarTabs[1].onclick = () => {
         contentTabs.forEach(t => t.classList.add("hidden"));
         randomizeSplash();
@@ -14,7 +13,6 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     for(let x = 2; x < sidebarTabs.length; x++) {
-        //@ts-ignore
         sidebarTabs[x].onclick = () => {
             contentTabs.forEach(t => t.classList.add("hidden"));
             contentTabs[x - 1].classList.remove("hidden");
@@ -56,7 +54,6 @@ function randomizeSplash() {
 }
 
 function initializePages() {
-    //@ts-ignore
     document.querySelector("#home-cat-quote").onclick = () => {
         randomizeSplash();
     };

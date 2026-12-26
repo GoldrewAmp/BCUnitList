@@ -1,4 +1,4 @@
-Type,MaxLevel,MaxPlusLevel
+type,max_level,max_plus_level
 Default,50,0
 Normal,20,90
 GachaRare,50,80

@@ -1,11 +1,11 @@
-//@ts-check
+import type { Orb, UnitRecord } from "../data/unit-data";
 
 /**
  * Register delegate to call when a row changes any value.
- * @param {HTMLDivElement|HTMLTableRowElement} row An element containing a unit row.
- * @param {() => void} observerCallback A function to call when observing a change in the row's values.
+ * @param row An element containing a unit row.
+ * @param observerCallback A function to call when observing a change in the row's values.
  */
-export function observeRowChange(row, observerCallback) {
+export function observeRowChange(row: HTMLElement, observerCallback: () =>  void) {
     row.querySelector(".unit-icon")?.addEventListener("click", observerCallback);
     row.querySelectorAll(".level-select").forEach((/** @type {Element} */ l) => l.addEventListener("change", observerCallback));
     row.querySelectorAll(".talent-box .talent-level").forEach((/** @type {Element} */ t) => t.addEventListener("change", observerCallback));
@@ -17,10 +17,10 @@ export function observeRowChange(row, observerCallback) {
 
 /**
  * Removes registered delegate.
- * @param {HTMLDivElement|HTMLTableRowElement} row An element containing a unit row.
- * @param {() => void} observerCallback A function to call when observing a change in the row's values.
+ * @param row An element containing a unit row.
+ * @param observerCallback A function to call when observing a change in the row's values.
  */
-export function unobserveRowChange(row, observerCallback) {
+export function unobserveRowChange(row: HTMLElement, observerCallback: () =>  void) {
     row.querySelector(".unit-icon")?.removeEventListener("click", observerCallback);
     row.querySelectorAll(".level-select").forEach((/** @type {Element} */ l) => l.removeEventListener("change", observerCallback));
     row.querySelectorAll(".talent-box .talent-level").forEach((/** @type {Element} */ t) => t.removeEventListener("change", observerCallback));
@@ -32,23 +32,23 @@ export function unobserveRowChange(row, observerCallback) {
 
 /**
  * Obtains a unit's values from that unit's row in a unit table.
- * @param {HTMLDivElement} row The element containing the row to get values from.
- * @returns {import("../data/unit-data").UNIT_RECORD} The unit's data.
+ * @param row The element containing the row to get values from.
+ * @returns The unit's data.
  */
-export function getValuesFromRow(row) {
+export function getValuesFromRow(row: HTMLElement): UnitRecord {
     const output = {
         id: parseInt(row.querySelector(".row-id")?.textContent ?? "0"),
-        current_form: parseInt(/** @type {HTMLDivElement} */ (row.querySelector(".row-image")).dataset.form ?? "0"),
-        level: parseInt(/** @type {HTMLInputElement} */ (row.querySelector(".max-level.level-select")).value),
+        current_form: parseInt(row.querySelector<HTMLElement>(".row-image")!.dataset.form ?? "0"),
+        level: parseInt(row.querySelector<HTMLInputElement>(".max-level.level-select")!.value),
         plus_level: 0,
-        talents: /** @type {number[]} */ ([]),
-        ultra_talents: /** @type {number[]} */ ([]),
-        orb: /** @type {import("../data/unit-data").ORB[]} */ ([]),
-        favorited: /** @type {HTMLDivElement} */ (row.querySelector(".row-favorite .fav-wrapper")).dataset.favorited === "1",
+        talents: [] as number[],
+        ultra_talents: [] as number[],
+        orb: [] as Orb[],
+        favorited: row.querySelector<HTMLElement>(".row-favorite .fav-wrapper")!.dataset.favorited === "1",
         hidden: row.classList.contains("hidden")
     };
 
-    const plusLevel = /** @type {HTMLInputElement} */ (row.querySelector(".max-plus-level.level-select"));
+    const plusLevel = row.querySelector<HTMLInputElement>(".max-plus-level.level-select");
     if(plusLevel) {
         output.plus_level = parseInt(plusLevel.value);
     }
@@ -65,14 +65,14 @@ export function getValuesFromRow(row) {
     const orbs = [...row.querySelectorAll(".orb-selector")];
     if(orbs.length > 0) {
         output.orb = orbs.map(o => {
-            if(!/** @type {HTMLImageElement} */ (o.querySelector(".orb-color")).dataset.trait) {
+            if(!o.querySelector<HTMLElement>(".orb-color")!.dataset.trait) {
                 return null;
             }
 
             return {
-                trait: parseInt(/** @type {HTMLImageElement} */ (o.querySelector(".orb-color")).dataset.trait ?? "0"),
-                type: parseInt(/** @type {HTMLImageElement} */ (o.querySelector(".orb-type")).dataset.type ?? "0"),
-                rank: parseInt(/** @type {HTMLImageElement} */ (o.querySelector(".orb-rank")).dataset.rank ?? "0")
+                trait: parseInt(o.querySelector<HTMLElement>(".orb-color")!.dataset.trait ?? "0"),
+                type: parseInt(o.querySelector<HTMLElement>(".orb-type")!.dataset.type ?? "0"),
+                rank: parseInt(o.querySelector<HTMLElement>(".orb-rank")!.dataset.rank ?? "0")
             };
         });
     }

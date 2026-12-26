@@ -1,4 +1,4 @@
-const SETTINGS = {
+{
     "version": "2.1.4",
     "gameVersion": "15.6",
     "unitCount": 875,
@@ -22,7 +22,7 @@ const SETTINGS = {
             "treasureNames": ["Stellar Garnet", "Phoebe Beryl", "Lunar Citrine", "Ganymede Topaz", "Callisto Amethyst", "Titanium Fruit", "Antimatter Fruit", "Enigma Fruit", "Dark Matter", "Neutrino", "Mystery Mask"],
             "treasurePartCount": [5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3],
             "numberChapters": 3
-        },
+        }
     },
     "ototo": {
         "cannon": 30,
@@ -111,7 +111,7 @@ const SETTINGS = {
             "Sage_Slayer": 0.5,
             "Witch_Killer": 0.1,
             "Eva_Killer": 0.2
-        },
+        }
     },
     "abilityGroupings": [
         ["Weaken", "Freeze", "Slow", "Restricted_Target", "Strong", "Resistant", "Insane_Resistance", "Massive_Damage", "Insane_Damage", "Knockback", "Curse", "Dodge"],
@@ -124,5 +124,4 @@ const SETTINGS = {
         ["Weaken_Resist", "Freeze_Resist", "Slow_Resist", "Knockback_Resist", "Warp_Resist", "Curse_Resist", "Toxic_Resist", "Wave_Resist", "Surge_Resist"],
         ["Defense", "Attack", "Move_Speed", "Cost_Down", "Recover_Speed", "Attack_Rate"]
     ]
-};
-export default SETTINGS;
+}

@@ -1,17 +1,23 @@
-//@ts-check
-import { FORM } from "../data/unit-data.js";
+import { Form } from "../data/unit-data";
 
-let targettedInput = null;
+declare global {
+    interface HTMLElementEventMap {
+        suggest: CustomEvent<{ id: number, form: Form }>;
+    }
+}
+
+let targettedInput: HTMLInputElement|null = null;
 
 /**
  * Makes an input searchable. Only has a visible effect if the dataset has been initialized.
- * @param {HTMLInputElement} input The input to make searchable.
- * @param {(id: number, form: FORM) => void} findCallback A function called when an option is selected from the search.
+ * @param input The input to make searchable.
+ * @param findCallback A function called when an option is selected from the search.
  */
-export default function makeSearchable(input, findCallback) {
-    const suggestionDropdown = /** @type {HTMLDivElement} */ (document.querySelector("#search-suggestion-dropdown"));
+export default function makeSearchable(input: HTMLInputElement, findCallback: (id: number, form: Form) => void) {
+    const suggestionDropdown = document.querySelector<HTMLDivElement>("#search-suggestion-dropdown");
+    if(suggestionDropdown === null) throw new Error("Unable to find search suggestion dropdown. Must attach dropdown before calling makeSearchable.");
 
-    function displayDropdown() {
+    const displayDropdown = () => {
         suggestionDropdown.querySelectorAll(".hidden").forEach(s => s.classList.remove("hidden"));
         input.dispatchEvent(new Event("keyup"));
         targettedInput = input;
@@ -39,36 +45,36 @@ export default function makeSearchable(input, findCallback) {
 
     input.addEventListener("click", displayDropdown);
     input.addEventListener("focus", displayDropdown);
-    input.addEventListener("blur", (/** @type {any} */ _ev) => {
+    input.addEventListener("blur", _ev => {
         suggestionDropdown.classList.add("invisible");
         suggestionDropdown.style.top = "-10000000px";
         suggestionDropdown.style.left = "-10000000px";
         suggestionDropdown.querySelectorAll("div.hidden").forEach(d => d.classList.remove("hidden"));
     });
-    input.addEventListener("suggest", (/** @type {Event} */ v) => {
+    input.addEventListener("suggest", v => {
         input.value = "";
         input.blur();
         suggestionDropdown.querySelectorAll(".hidden").forEach(s => s.classList.remove("hidden"));
-        findCallback(/** @type {CustomEvent} */ (v).detail.id, /** @type {CustomEvent} */ (v).detail.form);
+        findCallback(v.detail.id, v.detail.form);
     });
-    input.addEventListener("keydown", (/** @type {KeyboardEvent} */ ev) => {
+    input.addEventListener("keydown", ev => {
         if(ev.key === "ArrowUp") {
             if(suggestionDropdown.children.length === 0) {
                 return;
             }
 
             let target = suggestionDropdown.querySelector(".suggestion-hovered");
-            if(!target) {
-                target = suggestionDropdown.children[0];
+            if(target === null) {
+                target = suggestionDropdown.children[0]!;
             } else {
                 target.classList.remove("suggestion-hovered");
             }
 
             do {
                 if(target === suggestionDropdown.children[0]) {
-                    target = suggestionDropdown.children[suggestionDropdown.children.length - 1];
+                    target = suggestionDropdown.children[suggestionDropdown.children.length - 1]!;
                 } else {
-                    target = /** @type {HTMLDivElement} */ (target.previousElementSibling);
+                    target = target.previousElementSibling!;
                 }
             } while(target.classList.contains("hidden") || target.classList.contains("global-hidden"));
 
@@ -81,16 +87,16 @@ export default function makeSearchable(input, findCallback) {
 
             let target = suggestionDropdown.querySelector(".suggestion-hovered");
             if(!target) {
-                target = suggestionDropdown.children[suggestionDropdown.children.length - 1];
+                target = suggestionDropdown.children[suggestionDropdown.children.length - 1]!;
             } else {
                 target.classList.remove("suggestion-hovered");
             }
 
             do {
                 if(target === suggestionDropdown.children[suggestionDropdown.children.length - 1]) {
-                    target = suggestionDropdown.children[0];
+                    target = suggestionDropdown.children[0]!;
                 } else {
-                    target = /** @type {HTMLDivElement} */ (target.nextElementSibling);
+                    target = target.nextElementSibling!;
                 }
             } while(target.classList.contains("hidden") || target.classList.contains("global-hidden"));
 
@@ -98,13 +104,13 @@ export default function makeSearchable(input, findCallback) {
             ensureOnscreen(target, suggestionDropdown);
         }
     });
-    input.addEventListener("keyup", (/** @type {KeyboardEvent} */ ev) => {
+    input.addEventListener("keyup", ev => {
         if(ev.key === "Enter") {
             let id = -1;
             let form = -1;
 
-            const hovered = /** @type {HTMLDivElement} */ (suggestionDropdown.querySelector(".suggestion-hovered"));
-            if(hovered) {
+            const hovered = suggestionDropdown.querySelector<HTMLDivElement>(".suggestion-hovered");
+            if(hovered !== null) {
                 id = parseInt(hovered.dataset.target ?? "0");
                 form = parseInt(hovered.dataset.form ?? "0");
             } else if(!isNaN(parseInt(input.value))) {
@@ -113,9 +119,9 @@ export default function makeSearchable(input, findCallback) {
                 if(!potential || potential.classList.contains("hidden")) {
                     return;
                 }
-                form = Math.max(.../** @type {HTMLDivElement[]} */ ([...suggestionDropdown.querySelectorAll(`div[data-target="${id}"]`)]).map(d => parseInt(d.dataset.form ?? "0")));
+                form = Math.max(...[...suggestionDropdown.querySelectorAll<HTMLDivElement>(`div[data-target="${id}"]`)].map(d => parseInt(d.dataset.form ?? "0")));
             } else {
-                const idEntry = /** @type {HTMLDivElement|undefined} */ (suggestionDropdown.querySelector(`div[data-content="${input.value.trim().toLowerCase()}"]`));
+                const idEntry = suggestionDropdown.querySelector<HTMLDivElement>(`div[data-content="${input.value.trim().toLowerCase()}"]`);
                 if(idEntry && !idEntry.classList.contains("hidden") && !idEntry.classList.contains("global-hidden")) {
                     id = parseInt(idEntry.dataset.target ?? "0");
                     form = parseInt(idEntry.dataset.form ?? "0");
@@ -131,7 +137,7 @@ export default function makeSearchable(input, findCallback) {
             const cleanValue = input.value.trim().toLowerCase();
 
             let shouldShow = false;
-            for(const child of /** @type {HTMLCollectionOf<HTMLDivElement>} */ (suggestionDropdown.children)) {
+            for(const child of suggestionDropdown.children as HTMLCollectionOf<HTMLElement>) {
                 shouldShow = child.dataset.content?.includes(cleanValue) ?? false; // name substring
                 shouldShow = shouldShow || (child.dataset.target?.includes(cleanValue) ?? false); // id substring
                 child.classList.toggle("hidden", !shouldShow);
@@ -146,10 +152,10 @@ export default function makeSearchable(input, findCallback) {
 
 /**
  * Scrolls the dropdown, if necessary, such that the provided dropdown is visible.
- * @param {Element} dropdownElement The element in the dropdown that must be visible.
- * @param {Element} dropdown The dropdown to be scrolled.
+ * @param dropdownElement The element in the dropdown that must be visible.
+ * @param dropdown The dropdown to be scrolled.
  */
-function ensureOnscreen(dropdownElement, dropdown) {
+function ensureOnscreen(dropdownElement: Element, dropdown: Element) {
     const suggestionBounds = dropdown.getBoundingClientRect();
     const targettedBounds = dropdownElement.getBoundingClientRect();
 
@@ -162,9 +168,9 @@ function ensureOnscreen(dropdownElement, dropdown) {
 
 /**
  * Creates an element that holds a dropdown menu of searchable divs.
- * @returns {HTMLDivElement} The element that contains the dropdown.
+ * @returns The element that contains the dropdown.
  */
-export function createSearchDropdown() {
+export function createSearchDropdown(): HTMLDivElement {
     const wrapper = document.createElement("div");
     wrapper.classList.add("invisible");
     wrapper.id = "search-suggestion-dropdown";
@@ -174,12 +180,12 @@ export function createSearchDropdown() {
 
 /**
  * Creates a datalist containing all recorded unit forms, regardless of if the user owns the unit and their form.
- * @param {Element} datalist The element that will contain all searchable divs.
- * @param {[number, string|null, string|null, string|null, string|null][]} names The unit ID and name of each unit form, with the name of the form being null if the unit lacks that form.
+ * @param datalist The element that will contain all searchable divs.
+ * @param names The unit ID and name of each unit form, with the name of the form being null if the unit lacks that form.
  */
-export async function initializeDataset(datalist, names) {
-    for(let x = 0; x < names.length; x++) {
-        appendSearchSuggestions(names[x], datalist);
+export async function initializeDataset(datalist: Element, names: [number, string|null, string|null, string|null, string|null][]) {
+    for(const unitNames of names) {
+        appendSearchSuggestions(unitNames, datalist);
     }
 
     const sorter = new Intl.Collator("en");
@@ -188,23 +194,23 @@ export async function initializeDataset(datalist, names) {
 
 /**
  * Event listener delegate that highlights a searchable div upon being hovered.
- * @param {HTMLDivElement} option The element that was hovered.
- * @param {Element} datalist The element containing all searchable divs.
+ * @param option The element that was hovered.
+ * @param datalist The element containing all searchable divs.
  */
-function suggestionOption_onEnter(option, datalist) {
+function suggestionOption_onEnter(option: HTMLDivElement, datalist: Element) {
     datalist.querySelector(".suggestion-hovered")?.classList.remove("suggestion-hovered");
     option.classList.add("suggestion-hovered");
 }
 
 /**
  * Creates a div that can be searched for and selected.
- * @param {string} text The name of the form to display in the search option.
- * @param {number} id The ID of the unit represented by this option.
- * @param {FORM} form The number representing what type of form the unit is.
- * @param {Element} datalist The element containing all searchable divs.
- * @returns {HTMLDivElement} The searchable element.
+ * @param text The name of the form to display in the search option.
+ * @param id The ID of the unit represented by this option.
+ * @param form The number representing what type of form the unit is.
+ * @param datalist The element containing all searchable divs.
+ * @returns The searchable element.
  */
-function  createSearchOption(text, id, form, datalist) {
+function  createSearchOption(text: string, id: number, form: Form, datalist: Element): HTMLDivElement {
     const option = document.createElement("div");
     option.textContent = text;
     option.dataset.content = text.toLowerCase();
@@ -220,20 +226,20 @@ function  createSearchOption(text, id, form, datalist) {
 
 /**
  * Adds search options for the provided unit info to the datalist.
- * @param {[number, string|null, string|null, string|null, string|null]} data The id, normal form, evolved form, true form, and ultra form (respectively) of a unit.
- * @param {Element} datalist The element containing all search options for the page.
+ * @param data The id, normal form, evolved form, true form, and ultra form (respectively) of a unit.
+ * @param datalist The element containing all search options for the page.
  */
-function appendSearchSuggestions(data, datalist) {
+function appendSearchSuggestions(data: [number, string|null, string|null, string|null, string|null], datalist: Element) {
     if(data[1]) {
-        datalist.appendChild(createSearchOption(data[1], data[0], FORM.NORMAL, datalist));
+        datalist.appendChild(createSearchOption(data[1], data[0], Form.normal, datalist));
     }
     if(data[2]) {
-        datalist.appendChild(createSearchOption(data[2], data[0], FORM.EVOLVED, datalist));
+        datalist.appendChild(createSearchOption(data[2], data[0], Form.evolved, datalist));
     }
     if(data[3]) {
-        datalist.appendChild(createSearchOption(data[3], data[0], FORM.TRUE, datalist));
+        datalist.appendChild(createSearchOption(data[3], data[0], Form.true, datalist));
     }
     if(data[4]) {
-        datalist.appendChild(createSearchOption(data[4], data[0], FORM.ULTRA, datalist));
+        datalist.appendChild(createSearchOption(data[4], data[0], Form.ultra, datalist));
     }
 }

@@ -324,11 +324,8 @@ function createStatOptionBox(unitData, updateCallback) {
 
     const callback = () => {
         const output = {
-            // @ts-ignore Never using vscode hints for JS every again aaaaa
             targetTraits: [...traitSelectionMultiBox.querySelectorAll(".option-icon-targetted")].map(i => i.dataset.trait),
-            // @ts-ignore Never using vscode hints for JS every again aaaaa 2
             targetSubTraits: [...subTraitSelectionMultiBox.querySelectorAll(".option-icon-targetted")].map(i => i.dataset.subTrait),
-            // @ts-ignore Seriously
             testLevelValue: parseInt(fixedLevelOptions.dataset.index),
             includeTalents: talentCheckbox.checked,
             includeOrbs: orbCheckbox.checked,

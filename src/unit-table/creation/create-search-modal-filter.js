@@ -411,7 +411,6 @@ export function createSingleStatFilterInput(statName, displayName, statCallback,
             modData.ultra_talents = u.talents.map(ut => ut.cap);
         }
 
-        // @ts-ignore
         const testLevelValue = parseInt(document.querySelector("#advanced-level-box .advanced-level-option:not(.inactive)").dataset.levelType ?? "0");
         return [...new Array(u.max_form + 1).keys()].filter(i => {
             modData.current_form = i;

@@ -135,7 +135,6 @@ export function appendChip(id, form, parent, saveCallback, ownedOnly) {
 
     unitSearchInput.addEventListener("focus", () => {
         for(const chipID of parent.querySelectorAll(".chip.set-unit")) {
-            //@ts-ignore VSCode fix your type hints
             const formNameOptions = document.querySelectorAll(`#search-suggestion-dropdown div[data-target="${chipID.dataset.id ?? "0"}"]`);
             formNameOptions.forEach(o => {
                 o.classList.add("global-hidden");
@@ -178,7 +177,6 @@ export function appendChip(id, form, parent, saveCallback, ownedOnly) {
     makeSearchable(unitSearchInput, resolveSearch);
     advancedSearchBtn.onclick = () => {
         for(const chipID of parent.querySelectorAll(".chip.set-unit")) {
-            //@ts-ignore VSCode fix your type hints
             const formNameOptions = document.querySelectorAll(`#search-suggestion-dropdown div[data-target="${chipID.dataset.id ?? "0"}"]`);
             formNameOptions.forEach(o => {
                 o.classList.add("global-hidden");

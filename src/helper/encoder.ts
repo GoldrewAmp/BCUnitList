@@ -1,4 +1,4 @@
-//@ts-check
+import type { Orb } from "../data/unit-data.ts";
 
 /**
  * Encodes a loadout containing unit IDs as a string, taking the full unit data from the user's stored values for those units.
@@ -7,12 +7,10 @@
  * @returns {Promise<string>} The encoded loadout.
  */
 export async function encodeLink(loadoutData, unitData) {
-    //@ts-ignore purposeful type cast from TALENT[] to number[], as there is no reason to construct a new object
     unitData.forEach(u => { u.talents = u.talents.map(t => t.value); u.ultra_talents = u.ultra_talents.map(t => t.value); });
 
     return encodeDirectLink({
         title: loadoutData.title,
-        //@ts-ignore LOADOUT_UNIT_DATA is a subtype of UNIT_DATA
         units: unitData,
         forms: loadoutData.forms,
         baseLevels: loadoutData.baseLevels
@@ -105,10 +103,10 @@ export function encodeUnitData(unitData) {
 
 /**
  * Converts a unit's string encoding to the unit's JSON encoding.
- * @param {string|null} unitStr The string encoding of the unit, or null if the unit has no initial values.
+ * @param unitStr The string encoding of the unit, or null if the unit has no initial values.
  * @returns {import("../data/unit-data").UNIT_RECORD} A unit's JSON encoding.
  */
-export function decodeUnit(unitStr) {
+export function decodeUnit(unitStr: string|null) {
     let output = {
         id: 0,
         current_form: 0,
@@ -184,10 +182,10 @@ function getSegment(unitStr, startPos) {
 
 /**
  * Converts an orb's JSON encoding to a string encoding.
- * @param {import("../data/unit-data").ORB} orb An object encoding the orb, or null if the orb has not been set.
+ * @param orb An object encoding the orb, or null if the orb has not been set.
  * @returns {string} An orb's string encoding.
  */
-export function encodeOrb(orb) {
+export function encodeOrb(orb: Orb) {
     if(orb === null) {
         return "X";
     }

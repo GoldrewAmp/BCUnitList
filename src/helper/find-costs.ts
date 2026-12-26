@@ -1,63 +1,112 @@
-//@ts-check
-import Papa from "../papaparse5.5.2.min.js";
-import TALENT_NP_MAP from "../../public/talent-np-map.js";
-import UT_NP_MAP from "../../public/ut-np-map.js";
-import ORB_MAP from "../../public/orb-map.js";
-import { RARITY } from "../data/unit-data.js";
-import COST_MAP from "../../public/cost-map.js";
+import COST_MAP from "../../public/cost-map.json";
+import Papa from "papaparse";
+import { Rarity, type FullUnitData } from "../data/unit-data";
+import type { Range } from "./type-hacks";
 
-let levelingCost;
+const UNIT_COST_CSVS = import.meta.glob<string>('../../public/unit_data/unit_costs_*.csv', {
+    query: '?raw',
+    import: 'default',
+    eager: true
+});
+const UNIT_COSTS = Object.entries(UNIT_COST_CSVS).map()
+
+
+let levelingCosts: LevelXPGrowth|null = null;
 let pause = false;
 
-/**
- * @typedef MATERIAL_COSTS
- * @property {number} formXP, @property {number} lvl30XP @property {number} lvlMaxXP @property {number} maxNP @property {number} sOrb
- * @property {number} catseye_EX @property {number} catseye_RR @property {number} catseye_SR @property {number} catseye_UR @property {number} catseye_LR @property {number} catseye_dark
- * @property {{[material: string]: number}} ultra @property {boolean} has_units @property {boolean} has_ubers
- */
+type LevelXPGrowth = {
+    [type: string]: number[];
+};
+
+type MaterialCosts = {
+    formXP: number;
+    lvl30XP: number;
+    lvlMaxXP: number;
+    maxNP: number;
+    sOrb: number;
+    catseyes: {
+        EX: number;
+        RR: number;
+        SR: number;
+        UR: number;
+        LR: number;
+        dark: number;
+    },
+    other: {
+        [name: string]: number;
+    }
+};
+
+export type FullMaterialCosts = MaterialCosts & {
+    ultra: MaterialCosts;
+    has_units: boolean;
+    has_ubers: boolean;
+};
 
 /**
  * Checks that the leveling costs are initialized.
- * @returns {boolean} Whether the leveling costs have been initialized.
+ * @returns Whether the leveling costs have been initialized.
  */
-function isInitialized() {
-    return !!levelingCost;
+function isInitialized(): boolean {
+    return !!levelingCosts;
 }
+
+type rangeTo60 = Exclude<Range<61>, 0>;
+type LevelingStatsCSV = { type: string } & {
+    [K in rangeTo60]: number;
+};
 
 /**
  * Initializes leveling costs for all units.
  */
 async function initializeLeveling() {
-    if (!pause && !isInitialized()) {
-        pause = true;
-        levelingCost = await fetch("./assets/unit_data/leveling_stats.csv")
-            .then(r => r.text())
-            .then(t => Papa.parse(t, { header: true, dynamicTyping: true, skipEmptyLines: true }).data)
-            .catch(e => console.error(e));
+    if(pause || isInitialized()) return;
+    pause = true;
+
+    const csv = await fetch("./assets/unit_data/leveling_stats.csv");
+    if(!csv.ok) throw new Error(`Failed to load leveling stats: ${csv.status}`);
+
+    const parsed = Papa.parse<LevelingStatsCSV>(await csv.text(), {
+        header: true,
+        dynamicTyping: true,
+        skipEmptyLines: true
+    });
+
+    const output = {} as LevelXPGrowth;
+    for(const line of parsed.data) {
+        const arr = [];
+        for(let i = 1; i <= 60; i++) {
+            arr[i] = line[i as rangeTo60] ?? 0;
+        }
+        output[line.type] = arr;
     }
+
+    levelingCosts = output;
 }
 
 /**
  * Obtains the costs needed to upgrade a list of units.
- * @param {import("../data/unit-data.js").UNIT_DATA[]} unitList The list of units.
- * @returns {Promise<MATERIAL_COSTS>} The materials needed to upgrade the units.
+ * @param unitList The list of units.
+ * @returns The materials needed to upgrade the units.
  */
-export default async function getCostsFor(unitList) {
+export default async function getCostsFor(unitList: FullUnitData[]): Promise<FullMaterialCosts> {
     if (!isInitialized()) {
         await initializeLeveling();
     }
-    unitList.sort((/** @type {{ id: number; }} */ a, /** @type {{ id: number; }} */ b) => a.id - b.id);
+    unitList.sort((a, b) => a.id - b.id);
 
-    const tables = Object.groupBy(unitList, (/** @type {{ id: number; }} */ v) => Math.floor(v.id / 100) * 100);
+    const tables = Object.groupBy(unitList, v => Math.floor(v.id / 100) * 100);
     const promises = [];
 
-    const tableAllValues = {
-        formXP: 0, lvl30XP: 0, lvlMaxXP: 0, maxNP: 0, sOrb: 0, catseye_EX: 0, catseye_RR: 0, catseye_SR: 0, catseye_UR: 0, catseye_LR: 0, catseye_dark: 0,
-        ultra: {}, has_units: false, has_ubers: false
+    const tableAllValues: FullMaterialCosts = {
+        formXP: 0, lvl30XP: 0, lvlMaxXP: 0, maxNP: 0, sOrb: 0,
+        catseyes: { EX: 0, RR: 0, SR: 0, UR: 0, LR: 0, dark: 0 },
+        other: {},
+        ultra: {} as MaterialCosts, has_units: false, has_ubers: false
     };
     for (const row of COST_MAP) {
         for (const evoMat of row) {
-            tableAllValues[evoMat] = 0;
+            tableAllValues.other[evoMat] = 0;
         }
     }
 
@@ -70,7 +119,7 @@ export default async function getCostsFor(unitList) {
         return tableAllValues;
     }
 
-    for (const key of Object.keys(tables)) {
+    for (const key in tables) {
         const numKey = parseInt(key);
         promises.push(fetch(`./assets/unit_data/unit_costs_${numKey}.csv`)
             .then(r => r.text())
@@ -80,7 +129,7 @@ export default async function getCostsFor(unitList) {
                 skipEmptyLines: true
             }).data)
             .then(entries => {
-                for (const unit of tables[key]) {
+                for (const unit of tables[key]!) {
                     const row = entries[unit.id - numKey];
 
                     // ------------------------------------- XP costs ------------------------------------- 
@@ -181,33 +230,32 @@ export default async function getCostsFor(unitList) {
 
 /**
  * Calculates the amount of XP needed to level up a unit to a chosen level, starting at a specified level
- * @param {Object} xpTable The amount of XP needed for each level.
- * @param {number} targetLvl The target level.
- * @param {number} lvl The starting level.
- * @returns {number} The amount of XP needed.
+ * @param xpTable The amount of XP needed for each level.
+ * @param targetLvl The target level.
+ * @param lvl The starting level.
+ * @returns The amount of XP needed.
  */
-function getXPToLvl(xpTable, targetLvl, lvl) {
+function getXPToLvl(xpTable: number[], targetLvl: number, lvl: number): number {
     let sum = 0;
 
     for (let x = lvl + 1; x <= targetLvl; x++) {
-        // @ts-ignore level >= 0
-        sum += xpTable[x];
+        sum += xpTable[x]!;
     }
 
     return sum;
 }
 
 /**
- * Calculates the amount of NP needed to level up a talent to a chosen level.
- * @param {number[]} npTable The amount of NP needed for each level.
- * @param {number} lvl The target level for the talent.
- * @returns {number} The amount of NP needed.
+ * Calculates the amount of NP needed to level up a talent to max from a given level.
+ * @param npTable The amount of NP needed for each level.
+ * @param lvl The starting level of the talent.
+ * @returns The amount of NP needed.
  */
-function getNPToLvl(npTable, lvl) {
+function getNPToLvl(npTable: number[], lvl: number): number {
     let sum = 0;
 
     for (let x = lvl; x < npTable.length; x++) {
-        sum += npTable[x];
+        sum += npTable[x]!;
     }
 
     return sum;
@@ -215,27 +263,32 @@ function getNPToLvl(npTable, lvl) {
 
 /**
  * Gets the XP leveling costs for the specified unit type
- * @param {RARITY} rarity The unit's rarity, for when the unit lacks a levelFormat
- * @param {string|null} levelFormat The level format the unit should use, or null if no level format was defined
- * @returns {Object} The XP leveling costs for a unit with the specified rarity/levelFormat.
+ * @param rarity The unit's rarity, for when the unit lacks a levelFormat
+ * @param levelFormat The level format the unit should use, or null if no level format was defined
+ * @returns The XP leveling costs for a unit with the specified rarity/levelFormat.
  */
-function getLevelingCosts(rarity, levelFormat) {
-    if (levelFormat) {
-        return levelingCost.find((/** @type {{ Type: string; }} */ c) => c.Type === levelFormat);
+function getLevelingCosts(rarity: Rarity, levelFormat: string|null): number[] {
+    if(!isInitialized()) return [];
+
+    if(levelFormat !== null) {
+        if (levelFormat in levelingCosts!) {
+            return levelingCosts![levelFormat]!; 
+        }
+
+        throw new Error(`Unknown level format ${levelFormat}.`);
     }
 
     switch (rarity) {
-        case RARITY.SPECIAL:
-        case RARITY.RARE:
-            return levelingCost.find((/** @type {{ Type: string; }} */ c) => c.Type === "GachaRare");
-        case RARITY.SUPER_RARE:
-            return levelingCost.find((/** @type {{ Type: string; }} */ c) => c.Type === "GachaSR");
-        case RARITY.UBER_RARE:
-        case RARITY.LEGEND_RARE:
-            return levelingCost.find((/** @type {{ Type: string; }} */ c) => c.Type === "UR");
-        case RARITY.NORMAL:
+        case Rarity.special:
+        case Rarity.rare:
+            return levelingCosts?.GachaRare ?? [];
+        case Rarity.superRare:
+            return levelingCosts?.GachaSR ?? [];
+        case Rarity.uberRare:
+        case Rarity.legendRare:
+            return levelingCosts?.UR ?? [];
+        case Rarity.normal:
         default:
-            console.error("Attempting to get standard leveling cost for invalid rarity.");
-            return {};
+            throw new Error("Attempting to get standard leveling cost for rarity that has no standard leveling cost.");
     }
 }

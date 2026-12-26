@@ -177,7 +177,6 @@ function loadSpecific(id) {
             container?.classList.remove("hidden");
         });
 
-        //@ts-ignore Don't tell anyone, but createStatRow doesn't actually need the input to be an HTMLTableRowElement
         const { row: statBox, callback: deloadCallback } = createStatRow(entry, borderWrapper);
         loadedLink = deloadCallback;
         const rowContents = /** @type {HTMLElement} */ (statBox.querySelector(".unit-stat-table"));

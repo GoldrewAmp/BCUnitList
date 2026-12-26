@@ -1,4 +1,4 @@
-const TALENT_GROWTH_MAP = {
+{
     "Defense": 0.02,
     "Attack": 0.02,
     "Move_Speed": 1,
@@ -45,7 +45,7 @@ const TALENT_GROWTH_MAP = {
         "496": { "Cost_Down": 120 },
         "505": { "Cost_Down": 75 },
         "519": { "Recover_Speed": 20 },
-        "618": { "Recover_Speed": 30 },
+        "618": { "Recover_Speed": 30 }
     },
     "ultra_talents": {
         "84": { "Cost_Down": 150 },
@@ -55,5 +55,4 @@ const TALENT_GROWTH_MAP = {
         "258": { "Cost_Down": 60 },
         "334": { "Cost_Down": 75 }
     }
-};
-export default TALENT_GROWTH_MAP;
+}

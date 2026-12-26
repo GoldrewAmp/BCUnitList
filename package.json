@@ -15,12 +15,14 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/AndrewSalls/BCUnitList/issues"
   },
   "homepage": "https://github.com/AndrewSalls/BCUnitList#readme",
   "devDependencies": {
+    "@types/papaparse": "^5.5.2",
+    "papaparse": "^5.7.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.1"
   }

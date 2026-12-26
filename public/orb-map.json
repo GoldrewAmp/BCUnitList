@@ -1,4 +1,4 @@
-const ORB_MAP = {
+{
     "traits": ["Red", "Floating", "Dark", "Metal", "Angel", "Alien", "Zombie", "Relic", "Aku"],
     "types": ["Attack", "Defense", "Massive Damage", "Resistant", "Tough Vs."],
     "encoded_types": ["Attack", "Defense", "Massive_Damage", "Resistant", "Strong"],
@@ -28,5 +28,4 @@ const ORB_MAP = {
         "Resist_Toxic", "Dodge_Attack", "Resist_Slow", "Resist_Curse", "Boost_Uncanny_Legends", "Single_Surge_Counter", "Berserker", "Shortened_Cooldown",
         "Resist_Freeze", "Resist_Weaken", "Cost_Down", "Resist_Surges", "First_Bounty_Up", "Resist_Explosions"],
 
-};
-export default ORB_MAP;
+}

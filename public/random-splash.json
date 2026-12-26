@@ -1,4 +1,4 @@
-const SPLASH_TEXT = {
+{
     "common": [
         "Praise is good! Praise that you deserve is even better! You deserve praise if you tried!",
         "Knowledge from comics is still knowledge!",
@@ -90,6 +90,4 @@ const SPLASH_TEXT = {
     ],
     "22t": "Flower Cat's true form is available tomorrow!",
     "22": "Flower Cat awakens today! Set a timer for 2:22 PM!"
-};
-
-export default SPLASH_TEXT;
+}

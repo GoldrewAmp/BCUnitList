@@ -72,7 +72,6 @@ export function sortRows(tbody, comparator, isAscending) {
         if(next.classList.contains("unit-mod-row")) {
             prev.push([next]);
         } else if(next.classList.contains("stat-mod-row")) {
-            // @ts-ignore Stat rows should always come after unit rows.
             prev[prev.length - 1].push(next);
         }
 

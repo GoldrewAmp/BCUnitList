@@ -51,7 +51,6 @@ export function attachTableOptionsAndFilters(table) {
         filterOptions.forEach((b, i) => b.classList.toggle("inactive", targettedTable.dataset.options[i] === "1"));
     };
 
-    //@ts-ignore Can't be bothered to deal with type hint's terrible handling of querySelector
     table.querySelector("tbody")?.querySelectorAll("tr.unit-mod-row")?.forEach(r => observeRowChange(r, () => updateRowCallback(table, r, filterOptions)));
 
     wrapper.appendChild(openOptionButton);
