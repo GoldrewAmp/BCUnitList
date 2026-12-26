@@ -56,7 +56,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 254,RR,N,Pretty Cat,Lovely Pretty Cat,Cyber Pretty Cat,,,0,,
 255,RR,N,Cyclops,Cyclops of Steel,Cyclops of Time-space,,,0,,
 256,EX,N,Golem,Rabbit Golem,Volcano Golem,,,0,,
-257,UR,Y,Thunder God Zeus,The Majestic Zeus,Almighty Zeus,,UR,2,Wave_Resist10-Weaken_Resist10-Target_Zombie1-Defense10-Attack10,Behemoth_Slayer1-Slow10
+257,UR,Y,Thunder God Zeus,The Majestic Zeus,Almighty Zeus,,UR,2,Wave_Resist10-Weaken_Resist10-Target_Zombie1-Defense10-Attack10,Behemoth_Slayer1-Slow10-Shortened_Cooldown10-Explosion_Immune10-Zombie_Killer1
 258,UR,Y,Anubis the Protector,Anubis the Unblemished,Almighty Anubis,,UR,2,Surge10-Surge_Immune1-Barrier_Breaker10-Defense10-Attack10,Attack_Rate10-Cost_Down10-Shield_Pierce10
 259,UR,Y,Radiant Aphrodite,Megaphrodite,Almighty Aphrodite,,UR,2,Slow10-Curse_Resist10-Wave_Resist10-Freeze_Resist10-Weaken_Resist10,Attack_Rate10-Attack10
 260,SR,Y,Catway,Drone Cat,Time Traveller Cat,,,0,,

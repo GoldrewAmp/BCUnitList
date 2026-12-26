@@ -4,6 +4,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 401,0,1125,1100,775,320,3,15,25,T,Alien,Freeze-Warp_Immune
 401,1,3825,2600,1475,370,3,20,91.67,T,Alien,Barrier_Breaker-Freeze-Resistant-Warp_Immune
 401,2,3825,3200,2000,370,3,20,91.67,T,Alien,Barrier_Breaker-Freeze-Resistant-Warp_Immune
+401,3,3825,3800,2500,370,3,20,91.67,T,Alien,Barrier_Breaker-Freeze-Immune_to_Drain-Long_Distance-Multi_Hit-Resistant-Warp_Immune
 402,0,375,450,330,160,3,9,30,T,,Eva_Killer-Multi_Hit
 402,1,375,450,330,160,3,9,30,T,,Eva_Killer-Multi_Hit
 402,2,375,900,495,160,3,9,30,T,Alien-Zombie,Eva_Killer-Multi_Hit-Resistant-Zombie_Killer

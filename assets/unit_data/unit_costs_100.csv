@@ -6,7 +6,7 @@ ID,LevelFormat,TrueXPCost,TrueMaterial1,TrueMaterialCount1,TrueMaterial2,TrueMat
 104,Advent,,,,,,,,,,,,,,,,,,,,,,,,
 105,,1000000,Green_Fruit,3,Purple_Fruit,6,Red_Fruit,6,Blue_Fruit,2,Epic_Fruit,3,235-175-100-175-175,,,,,,,,,,,,225-150-150
 106,,1000000,Green_Fruit,7,Purple_Fruit,4,Blue_Fruit,3,Yellow_Fruit,3,Epic_Fruit,3,235-175-175-175-175,,,,,,,,,,,,150-150-225
-107,,1000000,Green_Fruit,7,Red_Fruit,4,Blue_Fruit,3,Yellow_Fruit,3,Epic_Fruit,3,175-175-175-175-175,,,,,,,,,,,,225-150-285
+107,,1000000,Green_Fruit,7,Red_Fruit,4,Blue_Fruit,3,Yellow_Fruit,3,Epic_Fruit,3,175-175-175-175-175,,,,,,,,,,,,225-150-285-100-150-150
 108,Serial,,,,,,,,,,,,,,,,,,,,,,,,
 109,,,,,,,,,,,,,,,,,,,,,,,,,
 110,,,,,,,,,,,,,,,,,,,,,,,,,
@@ -23,7 +23,7 @@ ID,LevelFormat,TrueXPCost,TrueMaterial1,TrueMaterialCount1,TrueMaterial2,TrueMat
 121,BadCollab,,,,,,,,,,,,,,,,,,,,,,,,
 122,Advent,,,,,,,,,,,,,,,,,,,,,,,,
 123,Advent,200000,Red_Seed,3,Red_Fruit,3,Red_Stone,1,,,,,,,,,,,,,,,,,
-124,,1000000,Purple_Fruit,6,Red_Fruit,6,Blue_Fruit,3,Yellow_Fruit,3,Epic_Fruit,3,175-175-100-175-175,,,,,,,,,,,,285
+124,,1000000,Purple_Fruit,6,Red_Fruit,6,Blue_Fruit,3,Yellow_Fruit,3,Epic_Fruit,3,175-175-100-175-175,,,,,,,,,,,,285-285-285-150
 125,,1000000,Green_Fruit,3,Purple_Fruit,6,Red_Fruit,3,Blue_Fruit,6,Epic_Fruit,3,235-100-175-175-175,,,,,,,,,,,,150-150-150
 126,,,,,,,,,,,,,,,,,,,,,,,,,
 127,,,,,,,,,,,,,,,,,,,,,,,,,

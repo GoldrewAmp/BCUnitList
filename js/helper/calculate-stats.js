@@ -102,6 +102,7 @@ export function calculateHealth(initialValue, updatedData, fixedData, calculator
 
     if(calculatorOptions.includeTalents) {
         health *= 1 + getTalentStatMod("Defense", fixedData, updatedData, calculatorOptions.talentIgnoreForm);
+        health *= 1 + getTalentStatMod("HP_Plus", fixedData, updatedData, calculatorOptions.talentIgnoreForm);
     }
 
     if(calculatorOptions.includeOrbs) {
@@ -154,6 +155,7 @@ export function calculateDamage(initialValue, updatedData, fixedData, calculator
 
     if(calculatorOptions.includeTalents) {
         damage *= 1 + getTalentStatMod("Attack", fixedData, updatedData, calculatorOptions.talentIgnoreForm);
+        damage *= 1 + getTalentStatMod("Attack_Plus", fixedData, updatedData, calculatorOptions.talentIgnoreForm);
     }
     
     if(calculatorOptions.includeOrbs) {

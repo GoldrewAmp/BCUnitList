@@ -1,6 +1,6 @@
 ID,LevelFormat,TrueXPCost,TrueMaterial1,TrueMaterialCount1,TrueMaterial2,TrueMaterialCount2,TrueMaterial3,TrueMaterialCount3,TrueMaterial4,TrueMaterialCount4,TrueMaterial5,TrueMaterialCount5,TalentNP,UltraXPCost,UltraMaterial1,UltraMaterialCount1,UltraMaterial2,UltraMaterialCount2,UltraMaterial3,UltraMaterialCount3,UltraMaterial4,UltraMaterialCount4,UltraMaterial5,UltraMaterialCount5,UltraTalentNP
 400,BadCollab,,,,,,,,,,,,,,,,,,,,,,,,
-401,,1000000,Green_Fruit,4,Purple_Fruit,4,Blue_Fruit,7,Yellow_Fruit,3,Epic_Fruit,3,100-100-100-175-175,,,,,,,,,,,,
+401,,1000000,green_fruit,4,purple_fruit,4,blue_fruit,7,yellow_fruit,3,epic_fruit,3,100-100-100-175-175,2000000,blue_gem,2,yellow_gem,1,,,,,,,
 402,BadCollab,,,,,,,,,,,,,,,,,,,,,,,,
 403,BadCollab,,,,,,,,,,,,,,,,,,,,,,,,
 404,BadCollab,,,,,,,,,,,,,,,,,,,,,,,,

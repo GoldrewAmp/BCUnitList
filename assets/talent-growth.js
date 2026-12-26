@@ -1,6 +1,8 @@
 const TALENT_GROWTH_MAP = {
     "Defense": 0.02,
+    "HP_Plus": 0.1,
     "Attack": 0.02,
+    "Attack_Plus": 0.1,
     "Move_Speed": 1,
     "talents": {
         "9": { "Defense": 0.08, "Attack": 0.08 },

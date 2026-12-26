@@ -6,7 +6,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 104,RR,Y,Koi Cat,Gross Koi Cat,Kiss and Koi,,,0,,
 105,UR,Y,Kuu,"Kuu, type γ",Divine Kuu γ,,UR,2,Weaken10-Wave_Resist10-Curse_Immune1-Defense10-Attack10,Attack_Rate10-Target_Relic1-Surge_Immune1
 106,UR,Y,Kai,"Kai, type μ",Divine Kai μ,,UR,2,Shield_Pierce10-Wave_Resist10-Weaken_Resist10-Slow_Resist10-Attack10,Target_Aku1-Curse_Immune1-Defense10
-107,UR,Y,Coppermine,"Coppermine, type κ",Divine Coppermine κ,,UR,2,Wave_Resist10-Slow_Resist10-Cost_Down10-Defense10-Attack10,Attack_Rate10-Target_Zombie1-Mini_Surge10
+107,UR,Y,Coppermine,"Coppermine, type κ",Divine Coppermine κ,,UR,2,Wave_Resist10-Slow_Resist10-Cost_Down10-Defense10-Attack10,Attack_Rate10-Target_Zombie1-Mini_Surge10-HP_Plus5-Strong1-Zombie_Killer1
 108,EX,Y,Cat Bros,Secret Base,,,,0,,
 109,RR,Y,Madam Bride,Madam King,Madam the Savannah,,,0,,
 110,RR,Y,Celesse,Celesse CC,,,GachaRare,0,,
@@ -23,7 +23,7 @@ ID,Rarity,InEN,NF,EF,TF,UF,LevelCapFormat,OrbCount,Talents,UltraTalents
 121,EX,Y,Merc,Merc CC,Merc & Cat CC,,,0,,
 122,RR,Y,Vacation Queen,Office Lady Cat,Call Center Cat,,,0,,
 123,EX,Y,Bean Cats,Brah Cats,Val Val Cat,,,0,,
-124,UR,Y,Date Masamune,Wargod Masamune,Immortal Masamune,,UR,2,Knockback10-Wave_Resist10-Slow_Immune1-Defense10-Attack10,Mini_Wave10
+124,UR,Y,Date Masamune,Wargod Masamune,Immortal Masamune,,UR,2,Knockback10-Wave_Resist10-Slow_Immune1-Defense10-Attack10,Mini_Wave10-Savage_Blow10-HP_Plus10-Sage_Slayer1
 125,UR,Y,Takeda Shingen,Wargod Shingen,Immortal Shingen,,UR,2,Barrier_Breaker10-Target_Angel1-Defense10-Attack10-Cost_Down10,Target_Red1-Target_Zombie1-Target_Aku1
 126,RR,Y,Clockwork Cat,Puppetmaster Cat,Puppetmaster & Charley,,,0,,
 127,EX,Y,Flower Cat,Cooldown Cat,Bombercat,,,0,,

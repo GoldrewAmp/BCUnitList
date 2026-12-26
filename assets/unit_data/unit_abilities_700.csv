@@ -104,6 +104,7 @@ ID,Form,Cost,Health,Damage,Range,KBCount,Speed,Cooldown,HasArea,Traits,Abilities
 745,1,555,1200,150,140,2,10,14,F,Angel,Knockback_Immune-Slow_Immune-Strong
 746,0,4425,2000,1600,435,3,9,120,T,Aku-Traitless,Massive_Damage-Surge_Immune
 746,1,4425,2700,2150,435,3,9,120,T,Aku-Traitless,Massive_Damage-Surge_Immune
+746,2,4425,2700,2450,435,3,9,120,T,Aku-Traitless,Freeze_Immune-Long_Distance-Massive_Damage-Surge_Immune
 747,0,4800,6600,1500,390,2,10,146.67,T,Zombie,Freeze_Immune-Omnistrike-Resistant-Savage_Blow-Zombie_Killer
 747,1,4800,8800,2000,390,2,10,146.67,T,Zombie,Freeze_Immune-Omnistrike-Resistant-Savage_Blow-Zombie_Killer
 748,0,3750,2300,1200,400,3,15,126.67,T,Angel-Floating,Freeze-Long_Distance-Slow_Immune-Strong
