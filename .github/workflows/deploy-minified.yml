@@ -45,6 +45,15 @@ jobs:
           done < <(find . -type f -name "*.html" -print0)
           exit $fail
 
+      - name: Ensure HTML validator config exists
+        run: |
+          if [ ! -f .htmlvalidate.json ] && [ ! -f .htmlvalidate.js ]; then
+            echo '{"extends": ["html-validate:recommended"]}' > .htmlvalidate.json
+          fi
+
+      - name: Validate HTML
+        run: npx html-validate@11 "**/*.html"
+
       - run: sudo apt-get update && sudo apt-get install -y optipng
       - name: Minify modified PNG images
         run: |
@@ -63,15 +72,6 @@ jobs:
           for i in $(find . -type f -name "*.json" -not -path "./node_modules/*" -not -name "package*.json"); do
             jq -c . "$i" > "$i.tmp" && mv "$i.tmp" "$i" || exit 1
           done
-
-      - name: Ensure HTML validator config exists
-        run: |
-          if [ ! -f .htmlvalidate.json ] && [ ! -f .htmlvalidate.js ]; then
-            echo '{"extends": ["html-validate:recommended"]}' > .htmlvalidate.json
-          fi
-
-      - name: Validate HTML
-        run: npx html-validate@11 "**/*.html"
 
       - name: Check for broken links
         run: npx linkinator@8 . --recurse --skip "^(mailto:|tel:)"
