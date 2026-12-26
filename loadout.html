@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-US">
 <head>
+    <title>Loadout Creation</title>
     <link rel="stylesheet" href="./css/common.css">
     <link rel="stylesheet" href="./css/custom-category.css">
     <link rel="stylesheet" href="./css/loadout.css">
@@ -12,16 +13,14 @@
     <div class="loading-content">
         <div class="v-align">
             <h3>Loadouts</h3>
-            <div id="loadout-container">
-                
-            </div>
+            <div id="loadout-container"></div>
             <button type="button" id="add-loadout">Add Loadout</button>
         </div>
     </div>
     <div id="display-loadout-wrapper" class="v-align">
         <div class="h-align">
-            <h4>Toggle Editing Mode</h4>
-            <button type="button" id="toggle-display-mode">
+            <h4 id="toggle-display-mode-label">Toggle Editing Mode</h4>
+            <button type="button" id="toggle-display-mode" aria-labelledby="toggle-display-mode-label">
                 <svg viewBox="0 0 30 30">
                     <line x1="0" y1="5" x2="30" y2="5" stroke-width="5" stroke-linecap="round"></line>
                     <line x1="0" y1="15" x2="30" y2="15" stroke-width="5" stroke-linecap="round"></line>
@@ -30,8 +29,8 @@
             </button>
         </div>
         <div class="h-align">
-            <h4>Freeform Loadouts</h4>
-            <button type="button" id="query-display-loadout">
+            <h4 id="query-display-loadout-label">Freeform Loadouts</h4>
+            <button type="button" id="query-display-loadout" aria-labelledby="query-display-loadout-label">
                 <svg viewBox="0 0.5 8.4667 8.4667">
                     <ellipse cx="4.2333" cy="5.2101" rx="3.6949" ry="2.992" stroke="none" />
                     <path d="m1.8842 2.9007 0.20544-2.6361 1.3904 2.0164" stroke="none" />

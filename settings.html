@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-US">
 <head>
+    <title>Settings</title>
     <link rel="stylesheet" href="./css/common.css">
     <link rel="stylesheet" href="./css/settings.css">
     <link rel="stylesheet" href="./css/custom-category.css">
@@ -38,7 +39,7 @@
                 </div>
                 <div class="h-align">
                     <input type="text" id="add-unit" placeholder="Search for ID/Name...">
-                    <button type="button" id="add-unit-advanced">
+                    <button type="button" id="add-unit-advanced" aria-label="Advanced unit search">
                         <svg viewBox="0 0 9.72 9.72" xmlns="http://www.w3.org/2000/svg">
                             <path d="M3.7 4.59c.1.11.16.26.16.41v4.42c0 .27.32.4.51.21L5.6 8.22c.17-.2.26-.3.26-.49V5c0-.15.06-.3.16-.41L9.56.76C9.83.47 9.62 0 9.23 0H.5C.11 0-.1.47.17.76L3.7 4.59z" />
                         </svg>
@@ -47,7 +48,7 @@
                 <div id="category-units" class="h-align h-spacer"></div>
                 <div class="h-align h-spacer">
                     <button type="button" id="cancel-category-creation" class="filter-button inactive">Cancel</button>
-                    <button type="button" id="create-category-creation" class="filter-button"></button>
+                    <button type="button" id="create-category-creation" class="filter-button">_</button>
                 </div>
             </div>
             <div id="category-creator-menu" class="v-align">
@@ -56,7 +57,7 @@
 
                 </div>
                 <div class="h-align">
-                    <button type="button" title="Delete an existing category" class="filter-button inactive" disabled="true" id="delete-category">Delete Category</button>
+                    <button type="button" title="Delete an existing category" class="filter-button inactive" disabled id="delete-category">Delete Category</button>
                     <button type="button" title="Create or modify a category" class="filter-button" id="open-creator">Create Category</button>
                 </div>
             </div>
@@ -75,7 +76,7 @@
             <div class="v-align">
                 <h5>Default Sort</h5>
                 <p>How unit tables are sorted by default. You can change how they're sorted manually by clicking one of the table column headers!</p>
-                <div class = "h-align h-spacer">
+                <div class="h-align h-spacer">
                     <button type="button" class="filter-button" id="ingame-sort-option">In-Game Order</button>
                     <button type="button" class="filter-button" id="id-sort-option">ID</button>
                     <button type="button" class="filter-button" id="name-sort-option">Name</button>
